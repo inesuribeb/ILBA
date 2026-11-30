@@ -16,6 +16,19 @@ $nombre   = get_field( 'tr_nombre', $post_id ) ?: get_the_title( $post_id );
 $duracion = get_field( 'tr_duracion', $post_id );
 $img      = get_field( 'tr_img_card', $post_id );
 
+// Precio: si está relleno se formatea, si no → "A consultar".
+// Se comprueba vacío a mano para que un 0 cuente como precio.
+$precio_raw   = get_field( 'tr_precio', $post_id );
+$tiene_precio = ( $precio_raw !== '' && $precio_raw !== null && $precio_raw !== false );
+
+if ( $tiene_precio ) {
+    $precio_num   = (float) $precio_raw;
+    $decimales    = ( floor( $precio_num ) == $precio_num ) ? 0 : 2; // 120 € / 89,90 €
+    $precio_texto = number_format_i18n( $precio_num, $decimales ) . "\u{00A0}€";
+} else {
+    $precio_texto = 'A consultar';
+}
+
 // Etiqueta de promoción (arriba a la derecha de la imagen).
 // Vacía = no se muestra.
 $promo = isset( $args['promo'] ) ? trim( (string) $args['promo'] ) : 'Black Friday −20%';
@@ -49,10 +62,12 @@ $tags = array_unique( $tags );
                     'loading' => 'lazy',
                 ) ); ?>
             <?php endif; ?>
-<!-- 
+
+            <?php /* Promo desactivada de momento
             <?php if ( $promo !== '' ) : ?>
                 <span class="tratamiento-card__promo"><?php echo esc_html( $promo ); ?></span>
-            <?php endif; ?> -->
+            <?php endif; ?>
+            */ ?>
 
             <?php if ( $tags ) : ?>
                 <ul class="tratamiento-card__tags">
@@ -65,14 +80,23 @@ $tags = array_unique( $tags );
 
         <div class="tratamiento-card__body">
             <div class="tratamiento-card__header">
+
                 <h3 class="tratamiento-card__title">
                     <a class="tratamiento-card__title-link" href="<?php echo esc_url( $url_card ); ?>">
                         <?php echo esc_html( $nombre ); ?>
                     </a>
                 </h3>
-                <?php if ( $duracion ) : ?>
-                    <span class="tratamiento-card__duracion"><?php echo esc_html( $duracion ); ?></span>
-                <?php endif; ?>
+
+                <div class="tratamiento-card__meta">
+                    <span class="tratamiento-card__precio<?php echo $tiene_precio ? '' : ' tratamiento-card__precio--consultar'; ?>">
+                        <?php echo esc_html( $precio_texto ); ?>
+                    </span>
+
+                    <?php if ( $duracion ) : ?>
+                        <span class="tratamiento-card__duracion"><?php echo esc_html( $duracion ); ?></span>
+                    <?php endif; ?>
+                </div>
+
             </div>
 
             <a class="tratamiento-card__cta" href="<?php echo esc_url( $url_contacto ); ?>">MÁS INFO</a>

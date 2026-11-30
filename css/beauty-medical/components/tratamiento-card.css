@@ -21,13 +21,15 @@
     --tc-inset:    calc(0.75rem * var(--tc-s));   /* separación de promo y tags respecto a la foto */
     --tc-gap-body: calc(2rem * var(--tc-s));
     --tc-gap-top:  calc(1.5rem * var(--tc-s));
+    --tc-gap-head: calc(0.6rem * var(--tc-s));    /* entre título y fila precio/duración */
 
     /* Tipografía: escala proporcional con suelo de legibilidad */
-    --tc-fs-title: max(calc(1.2rem * var(--tc-s)), 0.875rem);
-    --tc-fs-dur:   max(calc(0.9rem * var(--tc-s)), 0.75rem);
-    --tc-fs-tag:   max(calc(0.9rem * var(--tc-s)), 0.6875rem);
-    --tc-fs-promo: max(calc(0.75rem * var(--tc-s)), 0.625rem);
-    --tc-fs-cta:   max(calc(0.8rem * var(--tc-s)), 0.6875rem);
+    --tc-fs-title:  max(calc(1.2rem * var(--tc-s)), 0.875rem);
+    --tc-fs-precio: max(calc(0.9rem * var(--tc-s)), 0.75rem);
+    --tc-fs-dur:    max(calc(0.9rem * var(--tc-s)), 0.75rem);
+    --tc-fs-tag:    max(calc(0.9rem * var(--tc-s)), 0.6875rem);
+    --tc-fs-promo:  max(calc(0.75rem * var(--tc-s)), 0.625rem);
+    --tc-fs-cta:    max(calc(0.8rem * var(--tc-s)), 0.6875rem);
 
     position: relative; /* referencia para el enlace estirado */
     display: flex;
@@ -138,11 +140,11 @@
     padding-top: var(--tc-gap-top);
 }
 
+/* Columna: título arriba, fila precio/duración debajo */
 .tratamiento-card__header {
     display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    gap: calc(1rem * var(--tc-s));
+    flex-direction: column;
+    gap: var(--tc-gap-head);
 }
 
 .tratamiento-card__title {
@@ -174,8 +176,30 @@
     z-index: 1;
 }
 
+/* Fila: precio a la izquierda, duración a la derecha */
+.tratamiento-card__meta {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: calc(1rem * var(--tc-s));
+}
+
+.tratamiento-card__precio {
+    min-width: 0;
+    color: var(--tc-text);
+    font-size: var(--tc-fs-precio);
+    letter-spacing: -0.03em;
+    white-space: nowrap;
+}
+
+.tratamiento-card__precio--consultar {
+    color: var(--tc-muted);
+}
+
 .tratamiento-card__duracion {
     flex-shrink: 0;
+    margin-left: auto; /* se queda a la derecha aunque cambie el orden o falte el precio */
     color: var(--tc-muted);
     font-size: var(--tc-fs-dur);
     letter-spacing: -0.03em;
@@ -203,40 +227,3 @@
     color: var(--light-combination);
     border: 1px solid var(--contrast-combination);
 }
-
-/* ==========================================================================
-   Responsive
-   ========================================================================== */
-
-/* Móvil: grid a 2 columnas → card de ~160–180px */
-/* @media (max-width: 767px) {
-    .tratamiento-card {
-        --tc-s: 0.72;
-        --tc-gap-top: 0.6rem;
-        --tc-gap-body: 0.5rem;
-    } */
-
-
-
-    /* Título y duración apilados: en esta anchura no caben en línea */
-    /* .tratamiento-card__header {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 0.25rem;
-    }
-
-    .tratamiento-card__tag:nth-child(n + 4) {
-        display: none;
-    }
-} */
-
-/* Móviles estrechos (≤ 389px: iPhone SE, mini…) */
-/* @media (max-width: 389px) {
-    .tratamiento-card {
-        --tc-s: 0.62;
-    }
-
-    .tratamiento-card__tag:nth-child(n + 3) {
-        display: none;
-    }
-} */
