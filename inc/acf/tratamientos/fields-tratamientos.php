@@ -43,6 +43,17 @@ add_action( 'acf/init', function() {
                 'return_format' => 'value',
             ),
             array(
+                'key'          => 'field_tr_precio',
+                'label'        => 'Precio',
+                'name'         => 'tr_precio',
+                'type'         => 'number',
+                'instructions' => 'Precio en euros, IVA incluido. Déjalo vacío si no se puede comprar online.',
+                'min'          => 0,
+                'step'         => 0.01,
+                'append'       => '€',
+                'placeholder'  => 'Ej: 120',
+            ),
+            array(
                 'key'         => 'field_tr_duracion',
                 'label'       => 'Duración',
                 'name'        => 'tr_duracion',
