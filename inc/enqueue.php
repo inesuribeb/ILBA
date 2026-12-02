@@ -49,8 +49,12 @@ wp_enqueue_script( 'ilba-cursor-follower', $uri . '/js/global/cursor-follower.js
 
      // --- Tratamientos (archivo) ---
      if ( is_post_type_archive( 'tratamientos' ) ) {
-        wp_enqueue_style( 'ilba-tratamiento-card', $uri . '/css/beauty-medical/components/tratamiento-card.css', array(), filemtime( $dir . '/css/beauty-medical/components/tratamiento-card.css' ) );
+        wp_enqueue_style( 'ilba-tratamiento-card', $uri . '/css/beauty-medical/components/tratamiento-card-2.css', array(), filemtime( $dir . '/css/beauty-medical/components/tratamiento-card-2.css' ) );
         wp_enqueue_style( 'ilba-tratamientos', $uri . '/css/tratamientos/tratamientos.css', array(), filemtime( $dir . '/css/tratamientos/tratamientos.css' ) );
+    }
+
+    if ( is_singular( 'tratamientos' ) ) {
+        wp_enqueue_style( 'ilba-intro-tratamiento', $uri . '/css/tratamiento/intro-tratamiento.css', array(), filemtime( $dir . '/css/tratamiento/intro-tratamiento.css' ) );
     }
 
     // --- Beauty & Medical ---
@@ -59,7 +63,8 @@ wp_enqueue_script( 'ilba-cursor-follower', $uri . '/js/global/cursor-follower.js
         wp_enqueue_style( 'ilba-bm-info',        $uri . '/css/beauty-medical/info.css',        array(), filemtime( $dir . '/css/beauty-medical/info.css' ) );
         wp_enqueue_style( 'ilba-bm-tratamientos', $uri . '/css/beauty-medical/tratamientos.css', array(), filemtime( $dir . '/css/beauty-medical/tratamientos.css' ) );
         wp_enqueue_style( 'ilba-bm-tratamientos-grid', $uri . '/css/beauty-medical/tratamiento-grid.css', array(), filemtime( $dir . '/css/beauty-medical/tratamiento-grid.css' ) );
-        wp_enqueue_style( 'ilba-bm-tratamiento-card', $uri . '/css/beauty-medical/components/tratamiento-card.css', array( 'ilba-bm-tratamientos-grid' ), filemtime( $dir . '/css/beauty-medical/components/tratamiento-card.css' ) );
+        
+        wp_enqueue_style( 'ilba-bm-tratamiento-card', $uri . '/css/beauty-medical/components/tratamiento-card-2.css', array( 'ilba-bm-tratamientos-grid' ), filemtime( $dir . '/css/beauty-medical/components/tratamiento-card-2.css' ) );
       
         wp_enqueue_script( 'ilba-bm-sticky-img', $uri . '/js/beauty-medical/sticky-img.js', array(), filemtime( $dir . '/js/beauty-medical/sticky-img.js' ), true );
     }

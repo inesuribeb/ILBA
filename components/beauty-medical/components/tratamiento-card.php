@@ -17,7 +17,7 @@ $duracion = get_field( 'tr_duracion', $post_id );
 $img      = get_field( 'tr_img_card', $post_id );
 
 // Tratamientos que muestran "Desde X €" (slug del post).
-// Estos no van a la tienda, van a contacto.
+// Estos no se pueden añadir al carrito.
 $precio_desde_slugs = array(
     'tratamientos-personalizados-de-biologique-recherche',
 );
@@ -36,22 +36,18 @@ if ( $tiene_precio ) {
     $precio_texto = 'A consultar';
 }
 
+// Se puede comprar: tiene precio y no es "Desde"
+$puede_comprar = $tiene_precio && ! $es_desde;
+
+// Producto de Woo enlazado (para el botón "Añadir", lógica pendiente)
+$producto_id = $puede_comprar ? (int) get_field( 'tr_producto', $post_id ) : 0;
+
 // Etiqueta de promoción (arriba a la derecha de la imagen).
 // Vacía = no se muestra.
 $promo = isset( $args['promo'] ) ? trim( (string) $args['promo'] ) : 'Black Friday −20%';
 
-// Destino de la card:
-// - Precio normal + producto enlazado (tr_producto) → ficha de WooCommerce
-// - "Desde", "A consultar" o sin producto enlazado → contacto
-$url_contacto = home_url( '/contacto/' );
-$url_card     = $url_contacto;
-
-if ( $tiene_precio && ! $es_desde ) {
-    $producto_id = get_field( 'tr_producto', $post_id );
-    if ( $producto_id && get_post_status( $producto_id ) === 'publish' ) {
-        $url_card = get_permalink( $producto_id );
-    }
-}
+// La card y "Más info" llevan a la página individual del tratamiento
+$url_card = get_permalink( $post_id );
 
 // Etiquetas (hasta 4) + Keywords (hasta 5) → se muestran juntas sobre la foto
 $tags = array();
@@ -118,7 +114,17 @@ if ( ! $tiene_precio ) $precio_clases .= ' tratamiento-card__precio--consultar';
 
             </div>
 
-            <a class="tratamiento-card__cta" href="<?php echo esc_url( $url_card ); ?>">MÁS INFO</a>
+            <?php if ( $puede_comprar ) : ?>
+                <button
+                    type="button"
+                    class="tratamiento-card__cta tratamiento-card__cta--añadir"
+                    data-tratamiento-id="<?php echo esc_attr( $post_id ); ?>"
+                    <?php if ( $producto_id ) : ?>data-producto-id="<?php echo esc_attr( $producto_id ); ?>"<?php endif; ?>
+                    aria-label="<?php echo esc_attr( 'Añadir ' . $nombre . ' al carrito' ); ?>"
+                >Próximamente disponible</button>
+            <?php else : ?>
+                <a class="tratamiento-card__cta" href="<?php echo esc_url( $url_card ); ?>">Más info</a>
+            <?php endif; ?>
         </div>
 
     </div>

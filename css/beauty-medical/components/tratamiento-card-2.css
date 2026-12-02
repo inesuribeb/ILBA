@@ -1,0 +1,301 @@
+/* ==========================================================================
+   Tratamiento card — imagen de fondo con overlay
+   ========================================================================== */
+
+   .tratamiento-card {
+    --tc-text:       #ffffff;
+    --tc-muted:      rgba(255, 255, 255, 0.7);
+    --tc-border:     #1a1a1a;
+    /* --tc-overlay:    linear-gradient(to top, rgba(0, 0, 0, 0.7) 0%, rgba(0, 0, 0, 0.35) 45%, rgba(0, 0, 0, 0.1) 100%); */
+    --tc-overlay:    rgba(0, 0, 0, 0.45);
+
+    /* Hover: capa extra sobre el overlay + desenfoque de la imagen */
+    --tc-hover-bg:   rgba(0, 0, 0, 0.1);
+    --tc-hover-blur: 18px;
+
+    --tc-promo-bg:   #fce1e0;
+    --tc-promo-text: #d0392e;
+    --light-combination: #CBD0D3;
+    --contrast-combination: #58615C;
+
+    /* Escala de la card: en móvil solo cambia este valor */
+    --tc-s: 1;
+
+    /* Tamaños derivados de la escala */
+    --tc-pad:      calc(1rem * var(--tc-s));
+    --tc-inset:    calc(0.75rem * var(--tc-s));   /* separación de la promo respecto al borde */
+    --tc-gap-main: calc(1.25rem * var(--tc-s));   /* entre tags y bloque de texto */
+    --tc-gap-body: calc(1.25rem * var(--tc-s));   /* entre cabecera y CTA */
+    --tc-gap-head: calc(0.6rem * var(--tc-s));    /* entre título y fila precio/duración */
+
+    /* Tipografía: escala proporcional con suelo de legibilidad */
+    --tc-fs-title:  max(calc(1.4rem * var(--tc-s)), 0.875rem);
+    --tc-fs-precio: max(calc(1rem * var(--tc-s)), 0.75rem);
+    --tc-fs-dur:    max(calc(1rem * var(--tc-s)), 0.75rem);
+    --tc-fs-tag:    max(calc(0.95rem * var(--tc-s)), 0.6875rem);
+    --tc-fs-promo:  max(calc(1rem * var(--tc-s)), 0.625rem);
+    --tc-fs-cta:    max(calc(0.9rem * var(--tc-s)), 0.6875rem);
+
+    position: relative;   /* referencia para imagen, overlay y enlace estirado */
+    isolation: isolate;   /* imagen y overlays (z-index negativo) quedan dentro de la card */
+    display: flex;
+    flex-direction: column;
+    min-width: 0;         /* evita que el contenido desborde la columna del grid */
+    /* aspect-ratio: 5 / 6; */
+    aspect-ratio: 4 / 5;
+
+    overflow: hidden;
+    background-color: var(--contrast-combination); /* fallback si no hay imagen */
+    color: var(--tc-text);
+    /* border: 0.75px solid var(--tc-border); */
+    /* border-radius: 8px; */
+}
+
+.tratamiento-card,
+.tratamiento-card *,
+.tratamiento-card *::before,
+.tratamiento-card *::after {
+    box-sizing: border-box;
+}
+
+/* Contenedor: todo el contenido apilado abajo */
+.tratamiento-card__link {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: var(--tc-gap-main);
+    flex: 1;
+    padding: var(--tc-pad);
+    color: inherit;
+    text-decoration: none;
+}
+
+/* Orden de capas (de abajo a arriba):
+   imagen (-2) → blur de hover (::before, -1) → overlay oscuro (::after, -1) → contenido */
+
+/* Capa de hover: desenfoca la imagen y oscurece un poco más */
+.tratamiento-card__link::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-color: rgba(0, 0, 0, 0);
+    -webkit-backdrop-filter: blur(0px);
+    backdrop-filter: blur(0px);
+    transition: background-color 0.45s ease, backdrop-filter 0.45s ease, -webkit-backdrop-filter 0.45s ease;
+    pointer-events: none;
+}
+
+.tratamiento-card:hover .tratamiento-card__link::before,
+.tratamiento-card:focus-within .tratamiento-card__link::before {
+    background-color: var(--tc-hover-bg);
+    -webkit-backdrop-filter: blur(var(--tc-hover-blur));
+    backdrop-filter: blur(var(--tc-hover-blur));
+}
+
+/* Overlay oscuro fijo (va después del ::before, así que lo pisa) */
+.tratamiento-card__link::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--tc-overlay);
+    pointer-events: none;
+}
+
+/* El foco lo recibe el enlace del título; se marca la card entera */
+.tratamiento-card:has(.tratamiento-card__title-link:focus-visible) {
+    outline: 2px solid var(--tc-border);
+    outline-offset: 3px;
+}
+
+/* --- Media: la caja desaparece, imagen y tags pasan a ser hijos de __link --- */
+
+.tratamiento-card__media {
+    display: contents;
+}
+
+.tratamiento-card__img {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+}
+
+/* .tratamiento-card:hover .tratamiento-card__img {
+    transform: scale(1.03);
+} */
+
+/* --- Promo (arriba a la derecha) --- */
+
+.tratamiento-card__promo {
+    position: absolute;
+    top: var(--tc-inset);
+    right: var(--tc-inset);
+    max-width: calc(100% - var(--tc-inset) * 2);
+    padding: 0.4em 0.9em;
+    border-radius: 999px;
+    background-color: var(--tc-promo-bg);
+    color: var(--tc-promo-text);
+    font-size: var(--tc-fs-promo);
+    line-height: 1;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    pointer-events: none; /* no bloquea el clic de la card */
+}
+
+/* --- Tags (etiquetas + keywords) --- */
+
+.tratamiento-card__tags {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: calc(0.3rem * var(--tc-s)) calc(0.9rem * var(--tc-s));
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.tratamiento-card__tag {
+    max-width: 100%;
+    color: var(--tc-text);
+    font-size: var(--tc-fs-tag);
+    line-height: 1.1;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.tratamiento-card__tag::before {
+    content: '●';
+    margin-right: 0.4em;
+    font-size: 0.6em;
+    vertical-align: 0.1em;
+}
+
+/* --- Body: título, precio/duración y CTA --- */
+
+.tratamiento-card__body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--tc-gap-body);
+}
+
+.tratamiento-card__header {
+    display: flex;
+    flex-direction: column;
+    gap: var(--tc-gap-head);
+}
+
+.tratamiento-card__title {
+    border-top: 1px solid var(--tc-text);
+    padding-top: 0.5rem;
+    margin: 0;
+    font-family: var(--serif);
+    font-size: var(--tc-fs-title);
+    font-weight: 400;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+    overflow-wrap: break-word;
+    hyphens: auto;
+    color: var(--tc-text);
+}
+
+/* El * del style.css le pone la sans directamente al <a>,
+   así que hay que forzar que herede del h3 */
+.tratamiento-card__title-link {
+    color: inherit;
+    font-family: inherit;
+    font-weight: inherit;
+    text-decoration: none;
+    outline: none; /* el foco se pinta en la card (ver :has arriba) */
+}
+
+/* El enlace del título cubre toda la card */
+.tratamiento-card__title-link::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+}
+
+/* Fila: precio a la izquierda, duración a la derecha */
+.tratamiento-card__meta {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: calc(1rem * var(--tc-s));
+}
+
+.tratamiento-card__precio {
+    min-width: 0;
+    color: var(--tc-text);
+    font-size: var(--tc-fs-precio);
+    letter-spacing: -0.03em;
+    white-space: nowrap;
+}
+
+.tratamiento-card__precio--consultar {
+    color: var(--tc-muted);
+}
+
+/* "Desde" delante del precio */
+.tratamiento-card__precio-desde {
+    margin-right: 0.3em;
+}
+
+.tratamiento-card__duracion {
+    flex-shrink: 0;
+    margin-left: auto; /* se queda a la derecha aunque falte el precio */
+    color: var(--tc-muted);
+    font-size: var(--tc-fs-dur);
+    letter-spacing: -0.03em;
+}
+
+/* --- CTA (Más info / Añadir) --- */
+
+.tratamiento-card__cta {
+    position: relative;
+    z-index: 2; /* por encima del enlace del título */
+    display: block;
+    width: 100%;
+    margin: 0;
+    padding: 0.5em;
+    border: 1px solid var(--tc-text);
+    border-radius: 0;
+    background: transparent;
+    color: var(--tc-text);
+    font-family: var(--serif);
+    font-size: var(--tc-fs-cta);
+    line-height: inherit;
+    text-align: center;
+    text-transform: uppercase;
+    text-decoration: none;
+    cursor: pointer;
+    appearance: none;
+    transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+.tratamiento-card:hover .tratamiento-card__cta,
+.tratamiento-card__cta:focus-visible {
+    background-color: var(--tc-text);
+    color: #1a1a1a;
+    border-color: var(--tc-text);
+}
+
+.tratamiento-card__cta:focus-visible {
+    outline: 2px solid var(--tc-text);
+    outline-offset: 2px;
+}
+
+
+

@@ -1,0 +1,288 @@
+/* ==========================================================================
+   Intro tratamiento
+   ========================================================================== */
+
+   .intro-tratamiento {
+    --it-text:   #1a1a1a;
+    --it-muted:  #7d8791;
+    --it-border: #1a1a1a;
+    --light-combination: #CBD0D3;
+    --contrast-combination: #58615C;
+
+    display: flex;
+    flex-direction: row;
+    /* gap: 2rem; */
+    /* padding: 2rem; */
+    padding: 1.5rem;
+    color: var(--it-text);
+    height: 100svh;
+
+
+    /* padding-top: 20vh; */
+    /* background-color: #F0DA90; */
+}
+
+.intro-tratamiento,
+.intro-tratamiento * {
+    box-sizing: border-box;
+}
+
+/* --- Columnas --- */
+
+/* .intro-tratamiento__media,
+.intro-tratamiento__contenido {
+    flex: 1;
+    min-width: 0;
+} */
+
+.intro-tratamiento__media {
+    flex: 0 0 50%;
+    min-width: 0;
+    /* background-color: #EEE4DD; */
+    display: flex;
+    align-items: center;       /* centrada en vertical */
+    justify-content: flex-end; 
+}
+
+.intro-tratamiento__contenido {
+    flex: 0 0 50%;
+    min-width: 0;
+    /* background-color: #CFBE9A; */
+
+    display: flex;
+    flex-direction: column;
+    /* justify-content: center;    */
+    justify-content: flex-end;   
+
+    align-items: flex-start; 
+    padding-right: 12rem;
+padding-left: 1.5rem;
+padding-bottom: 10vh;
+}
+
+/* --- Imagen --- */
+
+/* .intro-tratamiento__img {
+    display: block;
+    width: 70%;
+    height: 70%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+} */
+.intro-tratamiento__img {
+    display: block;
+    height: 100%;
+    /* width: auto; */
+    width: 100%;
+    max-width: 100%;
+    /* aspect-ratio: 4 / 5; */
+    object-fit: cover;
+}
+
+/* --- Contenido --- */
+
+/* .intro-tratamiento__contenido {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    padding-right: 2rem;
+    padding-left: 2rem;
+
+} */
+/* .intro-tratamiento__contenido {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    padding-right: 12rem;
+    padding-left: 2rem;
+    padding-bottom: 2rem;
+
+} */
+
+.intro-tratamiento__cabecera,
+.intro-tratamiento__acciones {
+    display: flex;
+    flex-direction: column;
+    /* gap: 0.5rem; */
+    gap: 0rem;
+
+}
+
+.intro-tratamiento__cabecera {
+    padding-bottom: 3rem;
+}
+
+.intro-tratamiento p {
+    margin: 0;
+    font-size: 1.1rem;
+    line-height: 1.2;
+    letter-spacing: -1px;
+    font-weight: 300;
+    font-weight: 400;
+    padding-bottom: 1rem;
+}
+
+.intro-tratamiento__titulo {
+    margin: 0;
+    font-family: var(--serif);
+    font-weight: 400;
+    /* text-transform: uppercase; */
+    letter-spacing: -1px;
+    font-size: 1.9rem;
+}
+
+.intro-tratamiento__titular{
+    font-size: 1.3rem;
+    letter-spacing: -1px;
+    font-weight: 300;
+    font-weight: 400;
+
+
+
+}
+
+.intro-tratamiento__precio {
+    font-size: 1.3rem;
+    letter-spacing: -1px;
+    font-weight: 300;
+    font-weight: 400;
+
+}
+
+
+.intro-tratamiento__precio--consultar {
+    color: var(--it-muted);
+}
+
+.intro-tratamiento__precio-desde {
+    margin-right: 0.3em;
+}
+
+.intro-tratamiento__duracion{
+    padding-bottom: 2rem;
+}
+
+/* --- CTA --- */
+
+.intro-tratamiento__cta {
+    display: block;
+    width: 100%;
+    padding: 0.5em 3em;
+    border: 1px solid var(--it-border);
+    border-radius: 0;
+    background: transparent;
+    color: inherit;
+    font-family: inherit;
+    font-size: inherit;
+    text-align: center;
+    text-transform: uppercase;
+    text-decoration: none;
+    cursor: pointer;
+    appearance: none;
+    transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+    color: var(--tc-text);
+    font-family: var(--serif);
+    font-size: max(calc(0.9rem * var(--tc-s)), 0.6875rem);
+    margin-top: 1rem;
+
+}
+
+.intro-tratamiento__cta:hover,
+.intro-tratamiento__cta:focus-visible {
+    background-color: var(--contrast-combination);
+    color: var(--light-combination);
+    border-color: var(--contrast-combination);
+}
+
+/* --- Móvil --- */
+/* ==========================================================================
+   Intro tratamiento — Responsive
+   ========================================================================== */
+
+/* Portátil: menos aire a la derecha del texto */
+@media (max-width: 1280px) {
+    .intro-tratamiento__contenido {
+        padding-right: 5rem;
+    }
+}
+
+/* Tablet horizontal */
+@media (max-width: 1024px) {
+    .intro-tratamiento__contenido {
+        padding-right: 2rem;
+        padding-bottom: 6vh;
+    }
+
+    .intro-tratamiento__titulo {
+        font-size: 1.7rem;
+    }
+
+    .intro-tratamiento__titular,
+    .intro-tratamiento__precio {
+        font-size: 1.15rem;
+    }
+
+    .intro-tratamiento p {
+        font-size: 1rem;
+    }
+}
+
+/* Móvil y tablet vertical: una columna, imagen arriba y texto debajo */
+@media (max-width: 768px) {
+    .intro-tratamiento {
+        flex-direction: column;
+        height: auto;
+        padding: 1.5rem;
+    }
+
+    .intro-tratamiento__media,
+    .intro-tratamiento__contenido {
+        flex: 0 0 auto;
+        width: 100%;
+    }
+
+    .intro-tratamiento__media {
+        justify-content: center;
+    }
+
+    .intro-tratamiento__img {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 4 / 5;
+        max-height: 70svh;
+    }
+
+    .intro-tratamiento__contenido {
+        justify-content: flex-start;
+        align-items: stretch;
+        padding: 2rem 0 1rem;
+    }
+
+    .intro-tratamiento__cabecera {
+        padding-bottom: 2rem;
+    }
+
+    .intro-tratamiento__titulo {
+        font-size: 1.6rem;
+    }
+
+    .intro-tratamiento__duracion {
+        padding-bottom: 1rem;
+    }
+
+    .intro-tratamiento__cta {
+        padding: 0.75em 1em; /* área de toque más cómoda */
+    }
+}
+
+/* Móvil pequeño */
+@media (max-width: 480px) {
+    .intro-tratamiento__titulo {
+        font-size: 1.45rem;
+    }
+
+    .intro-tratamiento__titular,
+    .intro-tratamiento__precio {
+        font-size: 1.05rem;
+    }
+}
