@@ -16,6 +16,13 @@ $nombre   = get_field( 'tr_nombre', $post_id ) ?: get_the_title( $post_id );
 $duracion = get_field( 'tr_duracion', $post_id );
 $img      = get_field( 'tr_img_card', $post_id );
 
+// Tratamientos que muestran "Desde X €" (slug del post).
+// Estos no van a la tienda, van a contacto.
+$precio_desde_slugs = array(
+    'tratamientos-personalizados-de-biologique-recherche',
+);
+$es_desde = in_array( get_post_field( 'post_name', $post_id ), $precio_desde_slugs, true );
+
 // Precio: si está relleno se formatea, si no → "A consultar".
 // Se comprueba vacío a mano para que un 0 cuente como precio.
 $precio_raw   = get_field( 'tr_precio', $post_id );
@@ -33,10 +40,18 @@ if ( $tiene_precio ) {
 // Vacía = no se muestra.
 $promo = isset( $args['promo'] ) ? trim( (string) $args['promo'] ) : 'Black Friday −20%';
 
+// Destino de la card:
+// - Precio normal + producto enlazado (tr_producto) → ficha de WooCommerce
+// - "Desde", "A consultar" o sin producto enlazado → contacto
 $url_contacto = home_url( '/contacto/' );
-// De momento la card entera va a contacto.
-// Para que vaya al tratamiento: $url_card = get_permalink( $post_id );
-$url_card = $url_contacto;
+$url_card     = $url_contacto;
+
+if ( $tiene_precio && ! $es_desde ) {
+    $producto_id = get_field( 'tr_producto', $post_id );
+    if ( $producto_id && get_post_status( $producto_id ) === 'publish' ) {
+        $url_card = get_permalink( $producto_id );
+    }
+}
 
 // Etiquetas (hasta 4) + Keywords (hasta 5) → se muestran juntas sobre la foto
 $tags = array();
@@ -49,6 +64,10 @@ for ( $i = 1; $i <= 5; $i++ ) {
     if ( $tag !== '' ) $tags[] = $tag;
 }
 $tags = array_unique( $tags );
+
+// Clases del precio
+$precio_clases = 'tratamiento-card__precio';
+if ( ! $tiene_precio ) $precio_clases .= ' tratamiento-card__precio--consultar';
 ?>
 
 <article class="tratamiento-card">
@@ -88,8 +107,8 @@ $tags = array_unique( $tags );
                 </h3>
 
                 <div class="tratamiento-card__meta">
-                    <span class="tratamiento-card__precio<?php echo $tiene_precio ? '' : ' tratamiento-card__precio--consultar'; ?>">
-                        <?php echo esc_html( $precio_texto ); ?>
+                    <span class="<?php echo esc_attr( $precio_clases ); ?>">
+                        <?php if ( $es_desde && $tiene_precio ) : ?><span class="tratamiento-card__precio-desde">Desde</span><?php endif; ?><?php echo esc_html( $precio_texto ); ?>
                     </span>
 
                     <?php if ( $duracion ) : ?>
@@ -99,7 +118,7 @@ $tags = array_unique( $tags );
 
             </div>
 
-            <a class="tratamiento-card__cta" href="<?php echo esc_url( $url_contacto ); ?>">MÁS INFO</a>
+            <a class="tratamiento-card__cta" href="<?php echo esc_url( $url_card ); ?>">MÁS INFO</a>
         </div>
 
     </div>

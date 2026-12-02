@@ -197,6 +197,12 @@
     color: var(--tc-muted);
 }
 
+/* "Desde" delante del precio */
+.tratamiento-card__precio-desde {
+    margin-right: 0.3em;
+    color: var(--tc-muted);
+}
+
 .tratamiento-card__duracion {
     flex-shrink: 0;
     margin-left: auto; /* se queda a la derecha aunque cambie el orden o falte el precio */
