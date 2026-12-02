@@ -251,6 +251,8 @@
 /* "Desde" delante del precio */
 .tratamiento-card__precio-desde {
     margin-right: 0.3em;
+    color: var(--tc-muted);
+
 }
 
 .tratamiento-card__duracion {
