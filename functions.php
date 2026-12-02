@@ -190,10 +190,10 @@ remove_action( 'woocommerce_cart_item_removed', 'woocommerce_cart_item_removed_n
 add_filter( 'woocommerce_cart_item_removed_notice_type', '__return_empty_string' );
 
 
-function ilba_popup_global() {
-    get_template_part('parts/popup-global');
-}
-add_action('wp_footer', 'ilba_popup_global');
+// function ilba_popup_global() {
+//     get_template_part('parts/popup-global');
+// }
+// add_action('wp_footer', 'ilba_popup_global');
 
 add_action( 'init', function() {
     register_taxonomy( 'pack', 'product', array(
@@ -235,10 +235,10 @@ add_action( 'init', function() {
 
 
 // Lazito que sigue al cursor
-// add_action( 'wp_footer', function () {
-// 	printf(
-// 		'<img class="cursor-follower" src="%s" alt="" aria-hidden="true" width="32" height="32" decoding="async">',
-//         esc_url( get_stylesheet_directory_uri() . '/images/ilba_navidad_piruleta.webp' )
+add_action( 'wp_footer', function () {
+	printf(
+		'<img class="cursor-follower" src="%s" alt="" aria-hidden="true" width="32" height="32" decoding="async">',
+        esc_url( get_stylesheet_directory_uri() . '/images/ilba_navidad_piruleta.webp' )
 
-// 	);
-// } );
+	);
+} );
