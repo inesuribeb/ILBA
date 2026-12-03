@@ -125,7 +125,7 @@
 
 
 
-    .shop-filtrado-col {
+    /* .shop-filtrado-col {
         display: none;
         position: absolute;
         top: 3.5rem;
@@ -137,6 +137,21 @@
         z-index: 100;
         padding: 1rem 0;
         box-sizing: border-box;
+    } */
+
+    .shop-filtrado-col {
+        display: none;
+        position: absolute;
+        top: 3.5rem;
+        left: -24px;    /* compensa el padding de .page-tienda */
+        right: -24px;
+        width: auto;    /* el ancho lo marcan left y right */
+        min-height: calc( 100vh - 3.5rem );
+        background: var(--light-color);
+        z-index: 98;
+        padding: 1rem 24px;   /* el contenido sigue alineado con la página */
+        box-sizing: border-box;
+        border-top: 1px solid transparent;
     }
     
     .shop-filtrado-col.is-open {
