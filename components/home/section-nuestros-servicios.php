@@ -6,6 +6,7 @@
 $tag       = get_field( 'home_servicios_tag' );
 $titulo    = get_field( 'home_servicios_titulo' );
 $secciones = ilba_get_secciones_menu();
+$excluir   = array( 'regala', 'somos' ); // secciones del menú que no salen aquí
 $i         = 0;
 ?>
 
@@ -24,7 +25,7 @@ $i         = 0;
         <div class="home-servicios__cards-wrapper">
             <div class="home-servicios__cards">
                 <?php foreach ( $secciones as $key => $seccion ) :
-                    if ( $key === 'somos' ) continue;
+                    if ( in_array( $key, $excluir, true ) ) continue;
                     $i++;
 
                     $link    = get_field( "home_servicios_card_{$i}_link" );
