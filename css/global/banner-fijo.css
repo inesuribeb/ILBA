@@ -1,19 +1,19 @@
-.banner-fijo {
+/* .banner-fijo {
     position: fixed;
     left: 0;
     right: 0;
     bottom: 0;
     z-index: 100;
-    padding: 0.5rem 1rem;
-    background-color: var(--burgundy);
-    color: var(--light-color);
-    text-align: center;
+    padding: 0.5rem 1.5rem;
+    background-color: #EFC756;
+
+    text-align: flex-start;
 }
 
 .banner-fijo__text {
     margin: 0;
     font-size: 0.9rem;
-    color: var(--light-color);
+    color: var(--dark-color);
     letter-spacing: -0.05px;
     line-height: 1.2;
 }
@@ -28,9 +28,259 @@
 
 .banner-fijo__link:hover {
     opacity: 0.7;
-}
+} */
+
 
 /* Para que el banner no tape el final del footer */
-/* body {
+body {
     padding-bottom: var(--banner-fijo-h, 3rem);
+}
+
+/* Con el panel abierto no se hace scroll de la página */
+body.regala-drawer-abierto {
+    overflow: hidden;
+}
+
+
+
+/* =============================================
+   Banner fijo inferior
+   ============================================= */
+
+.banner-fijo {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.4rem;
+    width: 100%;
+    margin: 0;
+    padding: 0.65rem 1.5rem;
+    border: 0;
+    border-radius: 0;
+    background-color: #EFC756;
+    color: var(--dark-color);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    appearance: none;
+    transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Se esconde hacia abajo cuando el panel está abierto */
+.banner-fijo.is-oculto {
+    transform: translateY(100%);
+}
+
+.banner-fijo:focus-visible {
+    outline: 2px solid var(--dark-color);
+    outline-offset: -4px;
+}
+
+.banner-fijo__text {
+    margin: 0;
+    font-size: 0.9rem;
+    color: inherit;
+    letter-spacing: -0.05px;
+    line-height: 1.2;
+}
+
+.banner-fijo__icon {
+    width: 1.1rem;
+    height: 1.1rem;
+    flex-shrink: 0;
+    color: inherit;  /* el stroke usa currentColor */
+    stroke-width: 2;
+    transition: transform 0.3s ease;
+}
+
+.banner-fijo:hover .banner-fijo__icon,
+.banner-fijo:focus-visible .banner-fijo__icon {
+    transform: rotate(90deg);
+}
+
+.banner-fijo__link {
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 2px;
+    transition: opacity 0.2s ease;
+}
+
+.banner-fijo__link:hover {
+    opacity: 0.7;
+}
+
+
+
+/* =============================================
+   Panel lateral "Regala"
+   ============================================= */
+
+.regala-drawer {
+    position: fixed;
+    inset: 0;
+    z-index: 200; /* por encima del header (100) */
+    pointer-events: none;
+}
+
+.regala-drawer.is-open {
+    pointer-events: auto;
+}
+
+/* --- Overlay --- */
+
+.regala-drawer__overlay {
+    position: absolute;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.3);
+    opacity: 0;
+    transition: opacity 0.35s ease;
+    cursor: pointer;
+}
+
+.regala-drawer.is-open .regala-drawer__overlay {
+    opacity: 1;
+}
+
+/* --- Panel --- */
+
+.regala-drawer__panel {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    width: min(34vw, 640px);
+    min-width: 420px;
+    padding: 1.5rem;
+    background-color: #EFC756;
+    color: var(--dark-color);
+    overflow-y: auto;
+    box-sizing: border-box;
+    transform: translateX(100%);
+    transition: transform 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.regala-drawer.is-open .regala-drawer__panel {
+    transform: translateX(0);
+}
+
+/* --- Cerrar --- */
+
+.regala-drawer__cerrar {
+    position: absolute;
+    top: 1.5rem;
+    right: 1.5rem;
+    display: flex;
+    width: 28px;
+    height: 28px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    cursor: pointer;
+    transition: opacity 0.2s ease;
+}
+
+.regala-drawer__cerrar svg {
+    width: 100%;
+    height: 100%;
+}
+
+.regala-drawer__cerrar:hover {
+    opacity: 0.5;
+}
+
+/* --- Contenido --- */
+
+.regala-drawer__contenido {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.regala-drawer__titulo {
+    margin: 0;
+    font-family: var(--serif);
+    font-size: clamp(2.5rem, 4vw, 4rem);
+    font-weight: 400;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    color: inherit;
+}
+
+.regala-drawer__texto {
+    margin: 0;
+    font-size: 1.1rem;
+    line-height: 1.2;
+    letter-spacing: -0.05em;
+    color: inherit;
+}
+
+/* --- CTAs --- */
+
+.regala-drawer__ctas {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    margin-top: 1rem;
+}
+
+.regala-drawer__cta {
+    display: block;
+    padding: 0.75rem 1.25rem;
+    border: 1px solid var(--dark-color);
+    background-color: transparent;
+    color: var(--dark-color);
+    font-size: 1rem;
+    letter-spacing: -0.02em;
+    text-decoration: none;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.regala-drawer__cta:hover,
+.regala-drawer__cta:focus-visible {
+    background-color: var(--dark-color);
+    color: #EFC756;
+}
+
+/* Principal: negro de serie */
+/* .regala-drawer__cta--principal {
+    background-color: var(--dark-color);
+    color: #fff;
 } */
+
+.regala-drawer__cta--principal:hover,
+.regala-drawer__cta--principal:focus-visible {
+    opacity: 0.85;
+    color: #fff;
+}
+
+/* --- Móvil: panel a pantalla completa --- */
+
+@media ( max-width: 768px ) {
+    .regala-drawer__panel {
+        width: 100%;
+        min-width: 0;
+        justify-content: flex-end;
+        padding-bottom: 2.5rem;
+    }
+}
+
+/* Sin animaciones si el usuario lo pide */
+@media ( prefers-reduced-motion: reduce ) {
+    .banner-fijo,
+    .banner-fijo__icon,
+    .regala-drawer__overlay,
+    .regala-drawer__panel {
+        transition: none;
+    }
+}

@@ -11,6 +11,7 @@ function ilba_enqueue_assets() {
 
     // --- Global ---
 wp_enqueue_style( 'ilba-banner-fijo', $uri . '/css/global/banner-fijo.css', array(), filemtime( $dir . '/css/global/banner-fijo.css' ) );
+wp_enqueue_script( 'ilba-banner-fijo', $uri . '/js/global/banner-fijo.js', array(), filemtime( $dir . '/js/global/banner-fijo.js' ), true );
 wp_enqueue_style( 'ilba-cursor-follower',  $uri . '/css/global/cursor-follower.css', array(), filemtime( $dir . '/css/global/cursor-follower.css' ) );
 wp_enqueue_script( 'ilba-cursor-follower', $uri . '/js/global/cursor-follower.js',   array(), filemtime( $dir . '/js/global/cursor-follower.js' ),   true );
 
