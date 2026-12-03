@@ -244,7 +244,7 @@
     }
 
     /* Filtrado como overlay */
-    .tratamientos-archive__filtrado-col,
+    /* .tratamientos-archive__filtrado-col,
     .tratamientos-archive__wrapper.is-filtrado-open .tratamientos-archive__filtrado-col {
         position: absolute;
         top: 3.5rem;
@@ -260,6 +260,26 @@
         border-top: 1px solid transparent;
         overflow: visible;
         transition: opacity 0.2s ease, visibility 0s linear 0.2s;
+    } */
+
+    .tratamientos-archive__filtrado-col,
+    .tratamientos-archive__wrapper.is-filtrado-open .tratamientos-archive__filtrado-col {
+        position: absolute;
+        top: 3.5rem;
+        left: -24px;    /* compensa el padding de la página */
+        right: -24px;
+        width: auto;    /* el ancho lo marcan left y right */
+        margin-right: 0;
+        min-height: calc(100vh - 3.5rem);
+        background: var(--light-color);
+        z-index: 100;
+        padding: 1rem 24px;   /* el contenido sigue alineado con la página */
+        box-sizing: border-box;
+        border-top: 1px solid transparent;
+        overflow: visible;
+        transition: opacity 0.2s ease, visibility 0s linear 0.2s;
+        z-index: 98;
+
     }
 
     .tratamientos-archive__wrapper.is-filtrado-open .tratamientos-archive__filtrado-col {
@@ -294,13 +314,13 @@
 @media (max-width: 960px) {
     .tratamientos-archive__grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 0.5rem;
+        gap: 5rem;
     }
 }
 
 @media (max-width: 600px) {
     .tratamientos-archive__grid {
         grid-template-columns: minmax(0, 1fr);
-        gap: 0.5rem;
+        gap: 1rem;
     }
 }
