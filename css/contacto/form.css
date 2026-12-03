@@ -443,3 +443,25 @@ a.ct-info__valor:hover {
         gap: 0px;
     }
 }
+
+
+@media (max-width: 600px) {
+    .ct-info__item {
+        display: grid;
+        grid-template-columns: 72px minmax(0, 1fr); /* label estrecho, el resto para el valor */
+        column-gap: 12px;
+        align-items: baseline;
+    }
+
+    .ct-info__label {
+        width: auto;      /* anula el ancho/flex-basis que tenga en desktop */
+        min-width: 0;
+        flex: none;
+    }
+
+    .ct-info__valor {
+        min-width: 0;               /* deja que el valor se encoja dentro del grid */
+        overflow-wrap: anywhere;    /* parte emails y URLs largos */
+        word-break: break-word;
+    }
+}

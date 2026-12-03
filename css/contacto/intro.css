@@ -7,15 +7,8 @@
     flex-direction: row;
     gap: 4rem;
     height: 70vh;
-    /* padding: 48px 24px; */
     padding-top: 25vh;
     box-sizing: border-box;
-    /* margin-top: 20vh; */
-    /* padding-top: 30vh; */
-
-    /* background-color: var(--contrast-combination);
-    background-color: var(--medium-blue); */
-
 }
 
 /* --- Foto (izquierda) --- */
