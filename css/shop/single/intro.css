@@ -50,20 +50,27 @@
 
 .producto-intro__cta .single_add_to_cart_button {
     display: block;
-    background-color: var(--dark-color);
-    color: var(--light-color);
-    border: none;
-    padding: 0.5rem 3rem;
-    font-family: var(--sans-serif);
-    font-size: 16px;
-    letter-spacing: -0.5px;
-    cursor: pointer;
+    padding: 0.5em 3em;
+    border: 1px solid var(--dark-color, #1a1a1a);
+    border-radius: 0;
+    background: transparent;
+    color: var(--dark-color, #1a1a1a);
+    font-family: var(--serif);
+    font-size: 0.9rem;
+    letter-spacing: normal;
     text-align: center;
-    transition: opacity 0.2s ease;
+    text-transform: uppercase;
+    text-decoration: none;
+    cursor: pointer;
+    appearance: none;
+    transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
 }
 
-.producto-intro__cta .single_add_to_cart_button:hover {
-    opacity: 0.8;
+.producto-intro__cta .single_add_to_cart_button:hover,
+.producto-intro__cta .single_add_to_cart_button:focus-visible {
+    background-color: #58615C;   /* --contrast-combination */
+    color: #CBD0D3;              /* --light-combination */
+    border-color: #58615C;
 }
 
 
@@ -82,7 +89,7 @@
 
     .producto-intro__cta .single_add_to_cart_button {
         width: 100%;
-        padding: 1rem;
+        padding: 0.75em 1em;   /* área de toque más cómoda */
         box-sizing: border-box;
     }
 }
