@@ -1,0 +1,92 @@
+/* =============================================
+   Header — Regala (enlace + panel con cards)
+   ============================================= */
+
+/* --- Enlace "Regala" en el nav --- */
+
+.header__nav-link--regala {
+    /* estilos propios aquí (ej. color de acento) */
+}
+
+/* --- Panel --- */
+
+/* Cards pegadas a la izquierda; el panel no usa columnas 60/40 */
+.header__panel--regala {
+    justify-content: flex-end;
+}
+
+.header__panel-regala {
+    display: flex;
+    flex-direction: row;
+    gap: 10px;
+    padding: 48px 24px 24px;
+    box-sizing: border-box;
+
+}
+
+/* --- Card --- */
+
+/* Misma altura que la imagen de los otros paneles:
+   (40% del ancho − 24px de padding) en 4:3 */
+.header__panel-regala-card {
+    --regala-h: calc((40vw - 24px) * 0.75);
+
+    position: relative;
+    display: block;
+    flex: 0 0 auto;
+    height: var(--regala-h);
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    cursor: pointer;
+    text-decoration: none;
+    border: none;
+}
+
+.header__panel-regala-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* Overlay */
+.header__panel-regala-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: rgba(0, 0, 0, 0.35);
+    pointer-events: none;
+}
+
+/* --- Título / CTA --- */
+
+.header__panel-regala-cta {
+    position: absolute;
+    z-index: 2;
+    left: 50%;
+    bottom: 16px;
+    transform: translateX(-50%);
+    width: max-content;
+    max-width: calc(100% - 24px);
+    padding: 8px 16px;
+    border: 1px solid var(--light-color);
+    box-sizing: border-box;
+    color: var(--light-color);
+    background-color: transparent;
+    font-family: var(--serif);
+    font-size: 15px;
+    letter-spacing: -1px;
+    text-align: center;
+    text-transform: uppercase;
+    pointer-events: none;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.header__panel-regala-card:hover .header__panel-regala-cta,
+.header__panel-regala-card:focus-visible .header__panel-regala-cta {
+    background-color: var(--light-color);
+    color: var(--dark-color);
+}

@@ -18,6 +18,7 @@ wp_enqueue_script( 'ilba-cursor-follower', $uri . '/js/global/cursor-follower.js
     wp_enqueue_style( 'ilba-header',        $uri . '/css/header/header.css',        array(), filemtime( $dir . '/css/header/header.css' ) );
     wp_enqueue_style( 'ilba-header-mobile', $uri . '/css/header/header-mobile.css', array(), filemtime( $dir . '/css/header/header-mobile.css' ) );
     wp_enqueue_style( 'ilba-header-panel',  $uri . '/css/header/header-panel.css',  array(), filemtime( $dir . '/css/header/header-panel.css' ) );
+    wp_enqueue_style( 'ilba-header-regala', $uri . '/css/header/header-regala.css', array( 'ilba-header-panel' ), filemtime( $dir . '/css/header/header-regala.css' ) );
     wp_enqueue_style( 'ilba-modal-carrito', $uri . '/css/shop/modal/modal-carrito.css', array(), filemtime( $dir . '/css/shop/modal/modal-carrito.css' ) );
     wp_enqueue_script( 'ilba-modal-carrito', $uri . '/js/shop/modal/modal-carrito.js', array( 'jquery' ), filemtime( $dir . '/js/shop/modal/modal-carrito.js' ), true );
     wp_enqueue_style( 'ilba-footer',        $uri . '/css/footer/footer.css',        array(), filemtime( $dir . '/css/footer/footer.css' ) );

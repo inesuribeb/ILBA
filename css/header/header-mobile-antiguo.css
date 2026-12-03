@@ -43,6 +43,15 @@
         border-right: 1px solid var(--dark-color);
     }
 
+    .header-mobile__carrito-btn {
+        font-size: 17px;
+        color: var(--dark-color);
+        text-decoration: none;
+        padding: 8px 16px;
+        border-right: 1px solid var(--dark-color);
+        font-family: inherit;
+    }
+
     .header-mobile__menu-btn {
         background: none;
         border: none;
@@ -58,7 +67,7 @@
         align-items: center;
     }
 
-    .header-mobile__logo-link {
+    /* .header-mobile__logo-link {
         font-family: var(--serif);
         font-size: 60px;
         color: var(--dark-color);
@@ -67,7 +76,33 @@
         letter-spacing: -5px;
         transform: translateY(-10px);
     display: inline-block;
+    } */
+    .header-mobile__logo-link {
+        display: inline-block;
+        color: var(--dark-color);
+        /* transform: translateY(-10px); */
     }
+    
+    .header-mobile__logo-link svg {
+        width: 130px; /* ajusta a ojo el tamaño que quieras en mobile */
+        height: auto;
+        display: block;
+        color: inherit;
+    }
+    
+    .header-mobile__logo-link svg,
+    .header-mobile__logo-link svg * {
+        color: inherit;
+    }
+
+
+
+
+
+
+
+
+
 
     .header-mobile__der {
         display: flex;
@@ -89,6 +124,25 @@
     .header-mobile--light-hero .header-mobile__der {
         border-color: var(--light-color);
     }
+
+
+    /**/
+    .page-contacto .header-mobile__carrito-btn,
+.single-protocolos .header-mobile__carrito-btn {
+    color: var(--light-color);
+    border-right-color: var(--light-color);
+}
+
+.page-contacto .header-mobile.menu-abierto .header-mobile__carrito-btn,
+.single-protocolos .header-mobile.menu-abierto .header-mobile__carrito-btn {
+    color: var(--dark-color);
+    border-right-color: var(--dark-color);
+}
+
+.header-mobile--light-hero .header-mobile__carrito-btn {
+    color: var(--light-color);
+    border-right-color: var(--light-color);
+}
 }
 
 
@@ -172,7 +226,7 @@
     width: 100%;
     background: none;
     border: none;
-    padding: 16px 0;
+    padding: 12px 0;
     font-size: 20px;
     color: var(--dark-color);
     font-family: inherit;
@@ -380,3 +434,64 @@
     padding: 36px 0 0px 0;
     border-bottom: none;
 }
+
+
+/* =============================================
+   Header Mobile — Somos bottom btn + panel 2
+   ============================================= */
+
+/* Somos: resetear estilos de button para que iguale a los <a> del bottom */
+.header-mobile__bottom-btn {
+    background: none;
+    border: none;
+    font-family: inherit;
+    cursor: pointer;
+    padding: 0;
+}
+
+/* Panel 2 Somos: "Sobre ILBA" como título con flecha */
+.header-mobile__panel-2[data-panel-2="somos"] .header-mobile__nav-link--titulo {
+    font-size: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 0;
+    color: var(--dark-color);
+    text-decoration: none;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.header-mobile__panel-2[data-panel-2="somos"] .header-mobile__nav-link--titulo svg {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+}
+
+/* Panel 2 Somos: centros y eventos como links normales */
+.header-mobile__panel-2[data-panel-2="somos"] .header-mobile__nav-link {
+    font-size: 20px;
+    padding: 12px 0;
+    color: var(--dark-color);
+    display: block;
+    text-decoration: none;
+    border-bottom: 1px solid #e0e0e0;
+    transition: opacity 0.2s ease;
+}
+
+.header-mobile__panel-2[data-panel-2="somos"] .header-mobile__nav-link:hover {
+    opacity: 0.5;
+}
+
+
+
+
+
+/* .single-centro .header-mobile__carrito-btn {
+    color: var(--light-color);
+    border-right-color: var(--light-color);
+}
+
+.single-centro .header-mobile.menu-abierto .header-mobile__carrito-btn {
+    color: var(--dark-color);
+    border-right-color: var(--dark-color);
+} */

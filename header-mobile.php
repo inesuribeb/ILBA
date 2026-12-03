@@ -79,7 +79,7 @@ $panel_tienda = function_exists( 'ilba_get_panel_tienda' ) ? ilba_get_panel_tien
                         if ( $key === 'somos' ) continue;
                     ?>
                         <img src="<?php echo esc_url( $seccion['imagen'] ); ?>"
-                             alt="<?php echo esc_html( $seccion['titulo'] ); ?>"
+                             alt="<?php echo esc_attr( $seccion['titulo'] ); ?>"
                              class="header-mobile__imagen-item"
                              data-seccion="<?php echo esc_attr( $key ); ?>">
                     <?php endforeach; ?>
@@ -138,7 +138,20 @@ $panel_tienda = function_exists( 'ilba_get_panel_tienda' ) ? ilba_get_panel_tien
                 </div>
                 <div class="header-mobile__panel-scroll">
 
-                    <?php if ( isset( $seccion['tipo'] ) && $seccion['tipo'] === 'wellness' ) : ?>
+                    <?php if ( isset( $seccion['tipo'] ) && $seccion['tipo'] === 'regala' ) : ?>
+
+                        <?php // Regala: lista simple de enlaces (sin cards) ?>
+                        <nav class="header-mobile__nav">
+                            <?php foreach ( $seccion['cards'] as $card ) : ?>
+                                <div class="header-mobile__nav-item">
+                                    <a href="<?php echo esc_url( $card['url'] ); ?>" class="header-mobile__nav-link">
+                                        <?php echo esc_html( $card['titulo'] ); ?>
+                                    </a>
+                                </div>
+                            <?php endforeach; ?>
+                        </nav>
+
+                    <?php elseif ( isset( $seccion['tipo'] ) && $seccion['tipo'] === 'wellness' ) : ?>
 
                         <?php // Si tiene label_url (somos), mostrar como primer enlace ?>
                         <?php if ( ! empty( $seccion['label_url'] ) ) : ?>

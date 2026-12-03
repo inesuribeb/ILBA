@@ -5,9 +5,10 @@
 
 function ilba_get_secciones_menu() {
 
-    $dir = get_stylesheet_directory_uri() . '/images/menu/';
-    $ap  = '/aparatologia/';
-    $bm  = '/beauty_medical/';
+    $dir     = get_stylesheet_directory_uri() . '/images/menu/';
+    $dir_img = get_stylesheet_directory_uri() . '/images/';
+    $ap      = '/aparatologia/';
+    $bm      = '/beauty_medical/';
 
     // --- Imágenes protocolos ---
     $slugs_protocolos = array(
@@ -45,7 +46,69 @@ function ilba_get_secciones_menu() {
     $img_donosti = $centro_donosti ? get_the_post_thumbnail_url( $centro_donosti[0]->ID, 'large' ) : $dir . 'wellness.PNG';
     $img_eventos = $dir . 'eventors.webp'; // reemplaza con imagen de eventos cuando la tengas
 
+    // --- Cards "Regala" ---
+    // Tratamientos destacados (por slug): imagen de card + nombre + enlace
+    $slugs_regala = array( 'facial-reset', 'detox-massada' );
+    $cards_regala = array();
+
+    foreach ( $slugs_regala as $slug ) {
+        $post = get_posts( array(
+            'name'        => $slug,
+            'post_type'   => 'tratamientos',
+            'post_status' => 'publish',
+            'numberposts' => 1,
+        ) );
+        if ( ! $post ) continue;
+
+        $id     = $post[0]->ID;
+        $nombre = '';
+        $img    = null;
+
+        if ( function_exists( 'get_field' ) ) {
+            $nombre = get_field( 'tr_nombre', $id );
+            $img    = get_field( 'tr_img_card', $id ); // ya es 4:5
+            if ( ! $img ) $img = get_field( 'tr_hero_img', $id );
+        }
+
+        $img_url = $dir . 'wellness.PNG';
+        if ( $img ) {
+            if ( is_array( $img ) ) {
+                $img_url = ! empty( $img['sizes']['large'] ) ? $img['sizes']['large'] : $img['url'];
+            } else {
+                $img_url = $img;
+            }
+        }
+
+        $cards_regala[] = array(
+            'titulo' => $nombre ?: get_the_title( $id ),
+            'url'    => get_permalink( $id ),
+            'imagen' => $img_url,
+        );
+    }
+
+    // $cards_regala[] = array(
+    //     'titulo' => 'Tarjeta regalo',
+    //     'url'    => home_url( '/tarjeta-regalo/' ),
+    //     'imagen' => $dir_img . 'navidad_regalo.avif',
+    // );
+
+    $cards_regala[] = array(
+        'titulo' => 'Todos los tratamientos',
+        'url'    => home_url( '/tratamientos/' ),
+        'imagen' => $dir_img . 'tratamientos.webp',
+    );
+
     return array(
+
+        'regala' => array(
+            'titulo'      => 'Regala',
+            'descripcion' => '',
+            'imagen'      => $dir_img . 'navidad_regalo.avif',
+            'imagen_sv'   => $dir_img . 'navidad_regalo.avif',
+            'url'         => '#',
+            'tipo'        => 'regala',
+            'cards'       => $cards_regala,
+        ),
 
         'beauty' => array(
             'titulo'      => 'Beauty',
@@ -54,7 +117,7 @@ function ilba_get_secciones_menu() {
             'imagen_sv'   => $dir . 'beauty_nueva.webp',
             'url'         => '#',
             'cta_texto'   => '',
-    'cta_url'     => $bm . '',
+            'cta_url'     => $bm . '',
             'columnas'    => array(
                 array(
                     'titulo' => 'Tratamientos faciales',
@@ -92,7 +155,7 @@ function ilba_get_secciones_menu() {
             'imagen_sv'   => $dir . 'cambiocarru.webp',
             'url'         => '#',
             'cta_texto'   => 'Nuestro tratamiento estrella: Thermage',
-    'cta_url'     => $ap . 'thermage-by-soltan-medical/',
+            'cta_url'     => $ap . 'thermage-by-soltan-medical/',
             'columnas'    => array(
                 array(
                     'titulo' => 'Tratamientos faciales',
@@ -131,7 +194,7 @@ function ilba_get_secciones_menu() {
             'imagen_sv'   => $dir . 'AmenuSalud.webp',
             'url'         => '#',
             'cta_texto'   => 'Servicio de ginecología',
-    'cta_url'     => '/servicios/ginecologia/',
+            'cta_url'     => '/servicios/ginecologia/',
             'filas'       => array(
                 array(
                     array(

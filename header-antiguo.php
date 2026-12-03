@@ -15,11 +15,21 @@
 
 <header class="header">
 
-    <div class="header__logo">
+    <!-- <div class="header__logo">
         <a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="header__logo-link">
             ILBA
         </a>
-    </div>
+    </div> -->
+    <div class="header__logo">
+    <a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="header__logo-link">
+        <?php
+        $logo_path = get_stylesheet_directory() . '/images/logo_ilba.svg';
+        if ( file_exists( $logo_path ) ) {
+            echo file_get_contents( $logo_path );
+        }
+        ?>
+    </a>
+</div>
 
     <nav class="header__nav">
 
@@ -147,8 +157,18 @@
                 </div>
 
                 <div class="header__panel-imagen">
-                    <img src="<?php echo esc_url( $seccion['imagen'] ); ?>"
-                         alt="<?php echo esc_html( $seccion['titulo'] ); ?>">
+                    <?php if ( ! empty( $seccion['cta_texto'] ) && ! empty( $seccion['cta_url'] ) ) : ?>
+                        <a href="<?php echo esc_url( $seccion['cta_url'] ); ?>" class="header__panel-imagen-cta">
+                            <img src="<?php echo esc_url( $seccion['imagen'] ); ?>"
+                                 alt="<?php echo esc_html( $seccion['titulo'] ); ?>">
+                            <span class="header__panel-imagen-cta-texto">
+                                <?php echo esc_html( $seccion['cta_texto'] ); ?>
+                            </span>
+                        </a>
+                    <?php else : ?>
+                        <img src="<?php echo esc_url( $seccion['imagen'] ); ?>"
+                             alt="<?php echo esc_html( $seccion['titulo'] ); ?>">
+                    <?php endif; ?>
                 </div>
 
             <?php endif; ?>
@@ -184,7 +204,16 @@
             </div>
 
             <div class="header__panel-imagen">
-                <img src="<?php echo esc_url( $panel_tienda['imagen'] ); ?>" alt="Tienda">
+                <?php if ( ! empty( $panel_tienda['cta_texto'] ) && ! empty( $panel_tienda['cta_url'] ) ) : ?>
+                    <a href="<?php echo esc_url( $panel_tienda['cta_url'] ); ?>" class="header__panel-imagen-cta">
+                        <img src="<?php echo esc_url( $panel_tienda['imagen'] ); ?>" alt="Tienda">
+                        <span class="header__panel-imagen-cta-texto">
+                            <?php echo esc_html( $panel_tienda['cta_texto'] ); ?>
+                        </span>
+                    </a>
+                <?php else : ?>
+                    <img src="<?php echo esc_url( $panel_tienda['imagen'] ); ?>" alt="Tienda">
+                <?php endif; ?>
             </div>
 
         </div>

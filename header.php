@@ -44,7 +44,7 @@
             $secciones = ilba_get_secciones_menu();
             foreach ( $secciones as $key => $seccion ) : ?>
                 <a href="<?php echo esc_url( $seccion['url'] ); ?>"
-                   class="header__nav-link header__nav-link--seccion"
+                   class="header__nav-link header__nav-link--seccion header__nav-link--<?php echo esc_attr( $key ); ?>"
                    data-seccion="<?php echo esc_attr( $key ); ?>">
                     <?php echo esc_html( $seccion['titulo'] ); ?>
                 </a>
@@ -62,9 +62,26 @@
 
     <!-- Paneles desplegables -->
     <?php foreach ( $secciones as $key => $seccion ) : ?>
-        <div class="header__panel" data-panel="<?php echo esc_attr( $key ); ?>">
+        <div class="header__panel header__panel--<?php echo esc_attr( $key ); ?>" data-panel="<?php echo esc_attr( $key ); ?>">
 
-            <?php if ( isset( $seccion['tipo'] ) && $seccion['tipo'] === 'wellness' ) : ?>
+            <?php if ( isset( $seccion['tipo'] ) && $seccion['tipo'] === 'regala' ) : ?>
+
+                <!-- Panel tipo Regala: cards 4:5 pegadas a la izquierda -->
+                <div class="header__panel-regala">
+                    <?php foreach ( $seccion['cards'] as $card ) : ?>
+                        <a href="<?php echo esc_url( $card['url'] ); ?>" class="header__panel-regala-card">
+                            <img src="<?php echo esc_url( $card['imagen'] ); ?>"
+                                 alt=""
+                                 loading="lazy"
+                                 class="header__panel-regala-img">
+                            <span class="header__panel-regala-cta">
+                                <?php echo esc_html( $card['titulo'] ); ?>
+                            </span>
+                        </a>
+                    <?php endforeach; ?>
+                </div>
+
+            <?php elseif ( isset( $seccion['tipo'] ) && $seccion['tipo'] === 'wellness' ) : ?>
 
                 <!-- Panel tipo Wellness -->
                 <div class="header__panel-nav header__panel-nav--wellness">
@@ -95,7 +112,7 @@
 
                 <div class="header__panel-imagen">
                     <img src="<?php echo esc_url( $seccion['imagen'] ); ?>"
-                         alt="<?php echo esc_html( $seccion['titulo'] ); ?>"
+                         alt="<?php echo esc_attr( $seccion['titulo'] ); ?>"
                          class="header__panel-wellness-img">
                 </div>
 
@@ -160,14 +177,14 @@
                     <?php if ( ! empty( $seccion['cta_texto'] ) && ! empty( $seccion['cta_url'] ) ) : ?>
                         <a href="<?php echo esc_url( $seccion['cta_url'] ); ?>" class="header__panel-imagen-cta">
                             <img src="<?php echo esc_url( $seccion['imagen'] ); ?>"
-                                 alt="<?php echo esc_html( $seccion['titulo'] ); ?>">
+                                 alt="<?php echo esc_attr( $seccion['titulo'] ); ?>">
                             <span class="header__panel-imagen-cta-texto">
                                 <?php echo esc_html( $seccion['cta_texto'] ); ?>
                             </span>
                         </a>
                     <?php else : ?>
                         <img src="<?php echo esc_url( $seccion['imagen'] ); ?>"
-                             alt="<?php echo esc_html( $seccion['titulo'] ); ?>">
+                             alt="<?php echo esc_attr( $seccion['titulo'] ); ?>">
                     <?php endif; ?>
                 </div>
 
