@@ -192,3 +192,74 @@
 .producto-relacionados__grid .shop-grid__card-marca {
     font-size: 13px;
 }
+
+/* @media ( max-width: 768px ) {
+
+    .shop-grid__card-info .line1,
+    .shop-grid__card-info .line2 {
+        display: contents;
+    }
+
+    .shop-grid__card-info {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.2rem;
+    }
+
+    .shop-grid__card-titulo { order: 1; }
+    .shop-grid__card-marca  { order: 2; }
+    .shop-grid__card-precio { order: 3; }
+
+    .shop-grid__card .shop-grid__card-titulo {
+        line-height: 1.1;
+    }
+
+    .shop-grid__card-marca {
+        margin-top: 0;
+    }
+} */
+
+@media ( max-width: 768px ) {
+
+    .shop-grid__card .line1,
+    .shop-grid__card .line2 {
+        display: contents;
+    }
+
+    .shop-grid__card .shop-grid__card-info {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.2rem;           /* espacio entre título, marca y precio */
+        padding-top: 0.2rem;   /* espacio entre imagen e info */
+    }
+
+    /* Título */
+    .shop-grid__card .shop-grid__card-titulo {
+        order: 1;
+        margin: 0;
+        line-height: 0.75;
+    }
+
+    .shop-grid__card .shop-grid__card-titulo a {
+        font-size: 13px;
+        line-height: inherit;
+    }
+
+    /* Marca */
+    .shop-grid__card .shop-grid__card-marca {
+        order: 2;
+        margin-top: 0;         /* extra encima de la marca (puede ser negativo) */
+        font-size: 13px;
+        line-height: 1.2;
+    }
+
+    /* Precio */
+    .shop-grid__card .shop-grid__card-precio {
+        order: 3;
+        margin-top: 0.1rem;    /* extra encima del precio (puede ser negativo) */
+        font-size: 13px;
+        line-height: 1.2;
+    }
+}
