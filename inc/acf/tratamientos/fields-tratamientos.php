@@ -75,6 +75,18 @@ add_action( 'acf/init', function() {
                 'return_format' => 'value',
             ),
 
+            array(
+                'key'           => 'field_tr_recomendado',
+                'label'         => 'Recomendado',
+                'name'          => 'tr_recomendado',
+                'type'          => 'true_false',
+                'instructions'  => 'Muestra la etiqueta "Recomendado" en la card.',
+                'ui'            => 1,
+                'ui_on_text'    => 'Sí',
+                'ui_off_text'   => 'No',
+                'default_value' => 0,
+            ),
+
             // --- Tecnologías ---
             array(
                 'key'   => 'field_tr_tab_tecnologia',

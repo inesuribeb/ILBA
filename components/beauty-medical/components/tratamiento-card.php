@@ -15,6 +15,7 @@ if ( ! $post_id ) return;
 $nombre   = get_field( 'tr_nombre', $post_id ) ?: get_the_title( $post_id );
 $duracion = get_field( 'tr_duracion', $post_id );
 $img      = get_field( 'tr_img_card', $post_id );
+$recomendado = (bool) get_field( 'tr_recomendado', $post_id );
 
 // Tratamientos que muestran "Desde X €" (slug del post).
 // Estos no se pueden añadir al carrito.
@@ -83,6 +84,9 @@ if ( ! $tiene_precio ) $precio_clases .= ' tratamiento-card__precio--consultar';
                 <span class="tratamiento-card__promo"><?php echo esc_html( $promo ); ?></span>
             <?php endif; ?>
             */ ?>
+            <?php if ( $recomendado ) : ?>
+                <span class="tratamiento-card__badge">Recomendado</span>
+            <?php endif; ?>
 
             <?php if ( $tags ) : ?>
                 <ul class="tratamiento-card__tags">

@@ -188,6 +188,26 @@
     gap: var(--tc-gap-body);
 }
 
+/* --- Badge "Recomendado" (arriba a la derecha) --- */
+
+.tratamiento-card__badge {
+    position: absolute;
+    top: var(--tc-inset);
+    right: var(--tc-inset);
+    max-width: calc(100% - var(--tc-inset) * 2);
+    padding: 0.4em 0.9em;
+    background-color: #000;
+    color: #fff;
+    font-size: 0.85rem;
+    line-height: 1;
+    letter-spacing: -0.04em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    pointer-events: none; /* no bloquea el clic de la card */
+    font-family: var(--serif);
+
+}
+
 .tratamiento-card__header {
     display: flex;
     flex-direction: column;
