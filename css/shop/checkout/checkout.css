@@ -2,13 +2,58 @@
    Checkout
    ============================================= */
 
-   .page-checkout {
+   /* .page-checkout {
     padding: 18vh 12px 80px 12px;
 }
 
 @media ( max-width: 1024px ) {
 
     .page-checkout {
+        padding: 18vh 12px 60px 12px;
+    }
+} */
+
+/* =============================================
+   Checkout
+   ============================================= */
+
+   /* body.page-checkout {
+    padding: 0;
+}
+
+.page-checkout #main {
+    padding: 18vh 12px 80px 12px;
+}
+
+@media ( max-width: 1024px ) {
+
+    .page-checkout #main {
+        padding: 18vh 12px 60px 12px;
+    }
+} */
+
+/* =============================================
+   Checkout
+   ============================================= */
+
+/* el padding no va en el body, para que no afecte al footer */
+body.page-checkout {
+    padding: 0;
+    padding-top: 28vh;
+}
+
+.wp-block-woocommerce-checkout {
+    box-sizing: border-box;
+    padding: 18vh 24px 80px 24px;
+}
+
+@media ( max-width: 1024px ) {
+    body.page-checkout {
+        padding: 0;
+        padding-top: 18vh;
+    }
+
+    .wp-block-woocommerce-checkout {
         padding: 18vh 24px 60px 24px;
     }
 }

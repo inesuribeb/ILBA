@@ -168,102 +168,38 @@
     padding-top: 1rem;
 }
 
+/* --- Finalizar compra --- */
+
 .wc-proceed-to-checkout .checkout-button {
     display: block;
     width: 100%;
+    box-sizing: border-box;
+    margin-top: 1.5rem;
+    padding: 0.5em 3em !important;
+    border: 1px solid var(--dark-color);
+    border-radius: 0;
     background-color: var(--dark-color);
     color: var(--light-color);
-    border: none;
-    padding: 1rem;
-    font-family: inherit;
-    font-size: 16px;
-    letter-spacing: -0.5px;
-    cursor: pointer;
+    font-family: var(--serif);
+    font-size: 1.1rem !important;
+    letter-spacing: normal;
     text-align: center;
+    text-transform: uppercase;
     text-decoration: none;
-    transition: opacity 0.2s ease;
-    margin-top: 1.5rem;
-    box-sizing: border-box;
-    /* border-radius: none !important;
-    padding: 0px; */
+    cursor: pointer;
+    appearance: none;
+    transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
 }
 
-.wc-proceed-to-checkout .checkout-button:hover {
-    opacity: 0.8;
+.wc-proceed-to-checkout .checkout-button:hover,
+.wc-proceed-to-checkout .checkout-button:focus-visible {
+    background-color: #58615C;   /* --contrast-combination */
+    color: #CBD0D3;              /* --light-combination */
+    border-color: #58615C;
 }
 
 /* --- Responsive --- */
 
-/* @media ( max-width: 1024px ) {
-
-    .page-cart {
-        padding: 10vh 0px 60px 0px;
-        box-sizing: border-box;
-    }
-
-    .cart-layout {
-        flex-direction: column;
-        gap: 2rem;
-        padding: 0 12px;
-    }
-
-    .cart-layout__resumen {
-        width: 100%;
-        position: static;
-    }
-
-    .shop_table thead {
-        display: none;
-    }
-
-    .shop_table,
-    .shop_table tbody,
-    .shop_table tr,
-    .shop_table td {
-        display: block;
-        width: 100%;
-    }
-
-    .shop_table tr {
-        display: flex;
-        flex-direction: row;
-        gap: 1rem;
-        align-items: flex-start;
-        padding: 1rem 0;
-        border-bottom: 1px solid #e0e0e0;
-    }
-
-    .product-thumbnail {
-        flex-shrink: 0;
-        width: 80px;
-    }
-
-    .product-name {
-        flex: 1;
-    }
-
-    .product-price,
-    .product-subtotal {
-        display: none;
-    }
-
-    .product-remove {
-        flex-shrink: 0;
-    }
-
-    .product-quantity {
-        display: none;
-    }
-
-    .shop_table td::before {
-        display: none;
-    }
-
-    .actions tr {
-        display: block;
-        border-bottom: none;
-    }
-} */
 @media (max-width: 1024px) {
 
     .page-cart {
@@ -274,7 +210,7 @@
     .cart-layout {
         flex-direction: column;
         gap: 2rem;
-        padding: 0 12px;
+        padding: 0 24px;
     }
 
     .cart-layout__resumen {
@@ -285,7 +221,6 @@
     .cart-layout__items {
         width: 100%;
     }
-
 
     /* --- Reset tabla completo --- */
 
@@ -311,10 +246,6 @@
         box-sizing: border-box;
     }
 
-    /* .woocommerce-cart-form__cart-item cart_item {
-        width: 100% !important;
-    } */
-
     /* Imagen */
     .shop_table tr.cart_item td.product-thumbnail {
         display: block !important;
@@ -322,11 +253,9 @@
         width: 80px !important;
         aspect-ratio: 4 / 5;
         overflow: hidden;
-        background-color: white;
         padding: 0 !important;
         border: none !important;
         background-color: transparent !important;
-
     }
 
     .shop_table tr.cart_item td.product-thumbnail img {
@@ -347,7 +276,6 @@
         letter-spacing: -0.5px;
         text-align: left !important;
         background-color: transparent !important;
-
     }
 
     /* Precio */
@@ -367,16 +295,12 @@
         padding: 0 !important;
         border: none !important;
         margin-top: -5px;
-        /* background-color: transparent !important; */
-
     }
 
     /* Ocultar */
     .shop_table tr.cart_item td.product-quantity,
     .shop_table tr.cart_item td.product-subtotal {
         display: none !important;
-        /* background-color: transparent !important; */
-
     }
 
     /* Fila acciones */
@@ -390,37 +314,25 @@
         padding: 0;
         border: none;
         background-color: transparent !important;
-
-
     }
 
     .shop_table td::before {
         display: none;
-        background-color: transparent !important;
-
     }
 
-    .cart_totals table td,
-.cart_totals table th {
-    background: transparent !important;
-}
+    /* Totales */
+    .cart_totals table tr {
+        display: flex !important;
+        flex-direction: row !important;
+        justify-content: space-between !important;
+        align-items: center;
+        width: 100%;
+    }
 
-/* .cart_totals table th {
-    display: table-cell !important;
-    text-align: left;
-} */
-.cart_totals table tr {
-    display: flex !important;
-    flex-direction: row !important;
-    justify-content: space-between !important;
-    align-items: center;
-    width: 100%;
-}
-
-.cart_totals table th,
-.cart_totals table td {
-    display: block !important;
-    background: transparent !important;
-    border: none !important; /* si quieres quitarlos del td/th y dejarlo solo en el tr */
-}
+    .cart_totals table th,
+    .cart_totals table td {
+        display: block !important;
+        background: transparent !important;
+        border: none !important;
+    }
 }
