@@ -7,8 +7,6 @@
     flex-direction: column;
     padding-top: 40vh;
     gap: 3rem;
-    /* flex: 1; */
-    /* padding: 0 24px 0 24px; */
 }
 
 .producto-intro__top {
@@ -23,18 +21,17 @@
     gap: 1.5rem;
 }
 
-
 .producto-intro__marca,
 .producto-intro__precio,
-.producto-intro__titulo h1{
+.producto-intro__titulo h1 {
     font-family: var(--sans-serif);
-        color: var(--dark-color);
-        font-size: 20px;
-        text-transform: uppercase;
-        letter-spacing: -1px;
+    color: var(--dark-color);
+    font-size: 20px;
+    text-transform: uppercase;
+    letter-spacing: -1px;
 }
 
-.producto-intro__titulo h1{
+.producto-intro__titulo h1 {
     margin: 0;
     padding: 0;
     text-transform: none;
@@ -47,14 +44,12 @@
 }
 
 
-
 /* =============================================
-   Producto single — Intro
+   Producto single — Intro CTA
    ============================================= */
 
-   .producto-intro__cta .single_add_to_cart_button {
+.producto-intro__cta .single_add_to_cart_button {
     display: block;
-    /* width: 100%; */
     background-color: var(--dark-color);
     color: var(--light-color);
     border: none;
@@ -71,13 +66,14 @@
     opacity: 0.8;
 }
 
+
 @media ( max-width: 1024px ) {
 
     .producto-intro {
-        padding-top: 2rem;
+        box-sizing: border-box;   /* el padding no suma al 100% */
+        width: 100%;
         padding: 1.5rem 24px;
         gap: 2rem;
-        width: 100%;
     }
 
     .producto-intro__cta {
