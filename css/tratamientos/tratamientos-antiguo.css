@@ -142,7 +142,7 @@
 .tratamientos-filtrado__link {
     display: block;
     padding: 0;
-    font-size: 16px;
+    font-size: 14px;
     letter-spacing: -0.5px;
     color: var(--dark-color);
     text-decoration: none;
@@ -154,7 +154,7 @@
 }
 
 .tratamientos-filtrado__count {
-    font-size: 11px;
+    font-size: 10px;
     letter-spacing: 0;
     margin-left: 0;
     vertical-align: super;

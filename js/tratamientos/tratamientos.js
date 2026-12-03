@@ -1,4 +1,4 @@
-document.addEventListener('DOMContentLoaded', () => {
+(() => {
     const wrapper  = document.querySelector('.tratamientos-archive__wrapper');
     const filtrar  = document.querySelector('.tratamientos-archive__filtrar');
     const cerrarBt = document.querySelector('.tratamientos-filtrado__close');
@@ -16,6 +16,9 @@ document.addEventListener('DOMContentLoaded', () => {
         wrapper.classList.remove('is-filtrado-open');
         filtrar.setAttribute('aria-expanded', 'false');
     };
+
+    // En móvil, al cargar con un filtro aplicado, el panel empieza cerrado
+    if (esMovil.matches) cerrar();
 
     // Filtrar: abre / cierra
     filtrar.addEventListener('click', () => {
@@ -36,12 +39,10 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
-    // Links: estado activo; en móvil cierran el overlay
+    // En móvil, al elegir una opción se cierra al momento (luego navega)
     links.forEach((link) => {
         link.addEventListener('click', () => {
-            links.forEach((l) => l.classList.remove('is-active'));
-            link.classList.add('is-active');
             if (esMovil.matches) cerrar();
         });
     });
-});
+})();
