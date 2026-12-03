@@ -53,6 +53,7 @@ wp_enqueue_script( 'ilba-cursor-follower', $uri . '/js/global/cursor-follower.js
      if ( is_post_type_archive( 'tratamientos' ) ) {
         wp_enqueue_style( 'ilba-tratamiento-card', $uri . '/css/beauty-medical/components/tratamiento-card-2.css', array(), filemtime( $dir . '/css/beauty-medical/components/tratamiento-card-2.css' ) );
         wp_enqueue_style( 'ilba-tratamientos', $uri . '/css/tratamientos/tratamientos.css', array(), filemtime( $dir . '/css/tratamientos/tratamientos.css' ) );
+        wp_enqueue_script( 'ilba-tratamientos', $uri . '/js/tratamientos/tratamientos.js', array(), filemtime( $dir . '/js/tratamientos/tratamientos.js' ), true );
     }
 
     if ( is_singular( 'tratamientos' ) ) {

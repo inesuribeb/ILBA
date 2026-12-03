@@ -1,7 +1,7 @@
 <?php
 /**
  * Archivo — Tratamientos
- * Layout de 2 columnas: filtrado (15%) + grupos por categoría
+ * Layout: filtrado plegable (15%) + grupos por categoría
  */
 
 get_header();
@@ -24,7 +24,7 @@ rewind_posts();
 
     <div class="tratamientos-archive__wrapper">
 
-        <aside class="tratamientos-archive__filtrado-col">
+        <aside class="tratamientos-archive__filtrado-col" id="tratamientos-filtrado">
             <?php get_template_part( 'components/beauty-medical/archive/filtrado', null, array(
                 'grupos'     => $grupos,
                 'cat_labels' => $cat_labels,
@@ -34,14 +34,10 @@ rewind_posts();
         <div class="tratamientos-archive__main" id="tratamientos-todos">
 
             <header class="tratamientos-archive__header">
-                <h1 class="tratamientos-archive__title">
-                    <button class="tratamientos-archive__filtro-trigger" aria-expanded="false" aria-label="Mostrar filtros">
-                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
-                        </svg>
-                    </button>
-                    Todos los tratamientos
-                </h1>
+                <h1 class="tratamientos-archive__title">Todos los tratamientos</h1>
+                <button type="button" class="tratamientos-archive__filtrar" aria-expanded="false" aria-controls="tratamientos-filtrado">
+                    Filtrar
+                </button>
             </header>
 
             <?php if ( $grupos ) : ?>

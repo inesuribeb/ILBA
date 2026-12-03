@@ -11,20 +11,42 @@
 .tratamientos-archive__wrapper {
     display: flex;
     flex-direction: row;
-    gap: 2rem;
+    gap: 0; /* la separación la da el margin-right de la columna de filtrado */
     padding-top: 0.8rem;
 }
 
-/* --- Columna filtrado (15%) --- */
+/* --- Columna filtrado: cerrada por defecto --- */
 
 .tratamientos-archive__filtrado-col {
-    width: 15%;
+    width: 0;
+    margin-right: 0;
     flex-shrink: 0;
     align-self: flex-start;
     position: sticky;
     top: 70px;
     border-top: 1px solid #e0e0e0;
     padding-top: 1rem;
+    overflow: hidden;
+    opacity: 0;
+    visibility: hidden;
+    transition:
+        width 0.35s ease,
+        margin-right 0.35s ease,
+        opacity 0.2s ease,
+        visibility 0s linear 0.35s;
+}
+
+/* Abierta: 15% */
+.tratamientos-archive__wrapper.is-filtrado-open .tratamientos-archive__filtrado-col {
+    width: 15%;
+    margin-right: 2rem;
+    opacity: 1;
+    visibility: visible;
+    transition:
+        width 0.35s ease,
+        margin-right 0.35s ease,
+        opacity 0.25s ease 0.15s,
+        visibility 0s;
 }
 
 /* --- Columna principal (resto) --- */
@@ -41,27 +63,12 @@
 
 /* --- Header --- */
 
-/* .tratamientos-archive__header {
-    display: flex;
-    flex-direction: row;
-    justify-content: space-between;
-    align-items: center;
-    padding-bottom: 1.5rem;
-}
-
-.tratamientos-archive__title {
-    margin: 0;
-    font-family: var(--serif);
-    font-weight: 300;
-    display: flex;
-    align-items: center;
-} */
-
 .tratamientos-archive__header {
     display: flex;
     flex-direction: row;
     justify-content: space-between;
-    align-items: center;
+    align-items: baseline;
+    gap: 1rem;
     padding-bottom: 1.5rem;
 }
 
@@ -70,14 +77,32 @@
     font-family: var(--sans-serif);
     font-size: 1.7rem;
     letter-spacing: -1.5px;
-    display: flex;
-    align-items: center;
 }
 
-/* --- Trigger filtro (oculto en desktop) --- */
+/* --- Botón Filtrar --- */
 
-.tratamientos-archive__filtro-trigger {
-    display: none;
+.tratamientos-archive__filtrar {
+    flex-shrink: 0;
+    background: none;
+    border: none;
+    padding: 0;
+    font-family: inherit;
+    font-size: 16px;
+    letter-spacing: -0.5px;
+    color: var(--dark-color);
+    opacity: 0.5;
+    cursor: pointer;
+    text-decoration: underline;
+    text-decoration-color: transparent;
+    text-underline-offset: 3px;
+    text-decoration-thickness: 1px;
+    transition: opacity 0.2s ease, text-decoration-color 0.2s ease;
+}
+
+.tratamientos-archive__filtrar:hover,
+.tratamientos-archive__filtrar:focus-visible,
+.tratamientos-archive__filtrar[aria-expanded="true"] {
+    opacity: 1;
 }
 
 /* --- Grupos --- */
@@ -116,16 +141,45 @@
    ============================================= */
 
 .tratamientos-filtrado {
+    position: relative;
     padding-right: 0;
     display: flex;
     flex-direction: column;
     gap: 2rem;
 }
 
+/* --- Botón cerrar (X) --- */
+
+.tratamientos-filtrado__close {
+    position: absolute;
+    top: 0;
+    right: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: none;
+    border: none;
+    padding: 0;
+    color: var(--dark-color);
+    cursor: pointer;
+    transition: opacity 0.2s ease;
+}
+
+.tratamientos-filtrado__close svg {
+    width: 18px;
+    height: 18px;
+}
+
+.tratamientos-filtrado__close:hover {
+    opacity: 0.5;
+}
+
+/* --- Lista --- */
+
 .tratamientos-filtrado__lista {
     list-style: none;
     margin: 0;
-    padding: 0;
+    padding: 0 1.75rem 0 0; /* deja hueco para la X */
     display: flex;
     flex-direction: column;
     gap: 0;
@@ -152,10 +206,9 @@
 .tratamientos-filtrado__count {
     font-size: 11px;
     letter-spacing: 0;
-    margin-left: 0rem;
+    margin-left: 0;
     vertical-align: super;
 }
-
 
 /* =============================================
    Responsive
@@ -176,29 +229,33 @@
     /* Wrapper en columna */
     .tratamientos-archive__wrapper {
         flex-direction: column;
-        gap: 0;
         padding-top: 0;
         position: relative;
     }
 
     /* Filtrado como overlay */
-    .tratamientos-archive__filtrado-col {
-        display: none;
+    .tratamientos-archive__filtrado-col,
+    .tratamientos-archive__wrapper.is-filtrado-open .tratamientos-archive__filtrado-col {
         position: absolute;
         top: 3.5rem;
         left: 0;
         right: 0;
         width: 100%;
+        margin-right: 0;
         min-height: calc(100vh - 3.5rem);
         background: var(--light-color);
         z-index: 100;
         padding: 1rem 0;
         box-sizing: border-box;
         border-top: 1px solid transparent;
+        overflow: visible;
+        transition: opacity 0.2s ease, visibility 0s linear 0.2s;
     }
 
-    .tratamientos-archive__filtrado-col.is-open {
-        display: block;
+    .tratamientos-archive__wrapper.is-filtrado-open .tratamientos-archive__filtrado-col {
+        opacity: 1;
+        visibility: visible;
+        transition: opacity 0.2s ease, visibility 0s;
     }
 
     /* Columna principal */
@@ -208,46 +265,19 @@
     }
 
     /* Header */
-    /* .tratamientos-archive__header {
-        padding-bottom: 0.5rem;
-        border-bottom: 1px solid #e0e0e0;
-        margin-bottom: 2rem;
-    } */
-    .tratamientos-archive__title {
-        font-size: 1.4rem;
-        letter-spacing: -1px;
-    }
-
     .tratamientos-archive__header {
         padding-bottom: 0.5rem;
         border-bottom: 1px solid #e0e0e0;
         margin-bottom: 2rem;
     }
 
-    /* Trigger visible en móvil */
-    .tratamientos-archive__filtro-trigger {
-        display: inline-flex;
-        align-items: center;
-        background: none;
-        border: none;
-        padding: 0;
-        margin-right: 0.4rem;
-        cursor: pointer;
-        color: var(--dark-color);
+    .tratamientos-archive__title {
+        font-size: 1.4rem;
+        letter-spacing: -1px;
     }
 
-    .tratamientos-archive__filtro-trigger svg {
-        width: 22px;
-        height: 22px;
-        transition: transform 0.25s ease;
-    }
-
-    .tratamientos-archive__filtro-trigger[aria-expanded="true"] svg {
-        transform: rotate(45deg);
-    }
-
-    .tratamientos-archive__filtro-trigger {
-        display: none;
+    .tratamientos-archive__filtrar {
+        font-size: 15px;
     }
 }
 
