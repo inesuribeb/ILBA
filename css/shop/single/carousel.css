@@ -116,3 +116,11 @@
         aspect-ratio: 4 / 5;
     }
 }
+
+@media ( max-width: 768px ) {
+
+    /* si solo hay un thumb, ocultar todo el bloque de thumbs */
+    .producto-carousel__thumbs:has( > .producto-carousel__thumb:only-child ) {
+        display: none;
+    }
+}
