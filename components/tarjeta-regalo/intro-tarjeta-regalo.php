@@ -92,40 +92,63 @@ $endpoint     = class_exists( 'WC_AJAX' ) ? WC_AJAX::get_endpoint( 'add_to_cart'
             <p>¿Quieres regalar otro importe? Puedes comprar varias tarjetas o llamar al centro. Te preparamos una tarjeta por el importe que quieras y puedes abonarla mediante transferencia bancaria. Así de fácil.</p>
         </div>
 
-        <!-- 3: Importe + botón -->
+        <!-- 3: Importe + destinataria + botón -->
         <div class="intro-tratamiento__acciones">
 
             <?php if ( $hay_tarjetas ) : ?>
 
-                <fieldset class="intro-tratamiento__importes">
-                    <legend class="intro-tratamiento__importes-titulo">Importe</legend>
+                <form class="intro-tratamiento__form" data-endpoint="<?php echo esc_url( $endpoint ); ?>">
 
-                    <div class="intro-tratamiento__importes-lista">
-                        <?php foreach ( $tarjetas as $i => $tarjeta ) :
-                            $input_id = 'tarjeta-importe-' . $tarjeta->get_id();
-                            $texto    = $formatear( $tarjeta->get_price() );
-                        ?>
-                            <input
-                                type="radio"
-                                class="intro-tratamiento__importe-input"
-                                name="tarjeta_regalo_producto"
-                                id="<?php echo esc_attr( $input_id ); ?>"
-                                value="<?php echo esc_attr( $tarjeta->get_id() ); ?>"
-                                data-precio="<?php echo esc_attr( $texto ); ?>"
-                                <?php checked( $i, 0 ); ?>
-                            >
-                            <label class="intro-tratamiento__importe" for="<?php echo esc_attr( $input_id ); ?>">
-                                <?php echo esc_html( $texto ); ?>
-                            </label>
-                        <?php endforeach; ?>
-                    </div>
-                </fieldset>
+                    <fieldset class="intro-tratamiento__importes">
+                        <legend class="intro-tratamiento__importes-titulo">Importe</legend>
 
-                <button
-                    type="button"
-                    class="intro-tratamiento__cta intro-tratamiento__cta--carrito"
-                    data-endpoint="<?php echo esc_url( $endpoint ); ?>"
-                >Añadir al carrito</button>
+                        <div class="intro-tratamiento__importes-lista">
+                            <?php foreach ( $tarjetas as $i => $tarjeta ) :
+                                $input_id = 'tarjeta-importe-' . $tarjeta->get_id();
+                                $texto    = $formatear( $tarjeta->get_price() );
+                            ?>
+                                <input
+                                    type="radio"
+                                    class="intro-tratamiento__importe-input"
+                                    name="tarjeta_regalo_producto"
+                                    id="<?php echo esc_attr( $input_id ); ?>"
+                                    value="<?php echo esc_attr( $tarjeta->get_id() ); ?>"
+                                    data-precio="<?php echo esc_attr( $texto ); ?>"
+                                    <?php checked( $i, 0 ); ?>
+                                >
+                                <label class="intro-tratamiento__importe" for="<?php echo esc_attr( $input_id ); ?>">
+                                    <?php echo esc_html( $texto ); ?>
+                                </label>
+                            <?php endforeach; ?>
+                        </div>
+                    </fieldset>
+
+                    <fieldset class="intro-tratamiento__regalo">
+                        <legend class="intro-tratamiento__importes-titulo">¿Para quién es?</legend>
+
+                        <div class="intro-tratamiento__campo">
+                            <label for="regalo-nombre">Nombre y apellidos</label>
+                            <input type="text" id="regalo-nombre" name="regalo_nombre" required maxlength="80" autocomplete="off">
+                        </div>
+
+                        <div class="intro-tratamiento__campo">
+                            <label for="regalo-email">Email</label>
+                            <input type="email" id="regalo-email" name="regalo_email" required maxlength="100" autocomplete="off">
+                        </div>
+
+                        <div class="intro-tratamiento__campo">
+                            <label for="regalo-dedicatoria">Dedicatoria <span>(opcional)</span></label>
+                            <textarea id="regalo-dedicatoria" name="regalo_dedicatoria" rows="3" maxlength="300"></textarea>
+                        </div>
+
+                        <p class="intro-tratamiento__nota">Enviaremos la tarjeta a este email cuando se confirme el pago. Solo lo usaremos para eso.</p>
+                    </fieldset>
+
+                    <button type="submit" class="intro-tratamiento__cta intro-tratamiento__cta--carrito">Añadir al carrito</button>
+
+                    <p class="intro-tratamiento__form-error" role="alert" hidden></p>
+
+                </form>
 
             <?php else : ?>
                 <a class="intro-tratamiento__cta" href="<?php echo esc_url( home_url( '/contacto/' ) ); ?>">Pedir información</a>
