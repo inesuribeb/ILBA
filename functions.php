@@ -27,6 +27,10 @@ require_once get_stylesheet_directory() . '/inc/enqueue.php';
 require_once get_stylesheet_directory() . '/inc/form-handler-centros.php';
 require_once get_stylesheet_directory() . '/inc/pr-form-handler.php';
 
+// Hooks de WooCommerce (solo si WooCommerce está activo)
+if ( class_exists( 'WooCommerce' ) ) {
+    require_once get_stylesheet_directory() . '/inc/woocommerce-hooks.php';
+}
 
 add_filter( 'show_admin_bar', '__return_false' );
 

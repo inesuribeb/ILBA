@@ -25,6 +25,16 @@ acf_add_local_field_group( array(
             'name'  => 'producto_tamano',
             'type'  => 'text',
         ),
+        array(
+            'key'           => 'field_producto_bono_pdf',
+            'label'         => 'Bono PDF',
+            'name'          => 'producto_bono_pdf',
+            'type'          => 'file',
+            'instructions'  => 'Solo para bonos de tratamientos. Se adjunta al email de confirmación del pedido.',
+            'return_format' => 'id',
+            'library'       => 'all',
+            'mime_types'    => 'pdf',
+        ),
     ),
     'location' => array(
         array(
