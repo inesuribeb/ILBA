@@ -86,11 +86,11 @@ function ilba_get_secciones_menu() {
         );
     }
 
-    // $cards_regala[] = array(
-    //     'titulo' => 'Tarjeta regalo',
-    //     'url'    => home_url( '/tarjeta-regalo/' ),
-    //     'imagen' => $dir_img . 'navidad_regalo.avif',
-    // );
+    $cards_regala[] = array(
+        'titulo' => 'Tarjeta regalo',
+        'url'    => home_url( '/tarjeta-regalo/' ),
+        'imagen' => $dir_img . 'navidad_regalo.avif',
+    );
 
     $cards_regala[] = array(
         'titulo' => 'Todos los tratamientos',
