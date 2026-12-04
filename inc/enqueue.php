@@ -61,13 +61,12 @@ wp_enqueue_script( 'ilba-cursor-follower', $uri . '/js/global/cursor-follower.js
     }
 
     // --- Tarjeta regalo (página) ---
-if ( is_page( 'tarjeta-regalo' ) ) {
-    // Mismo CSS que el single de tratamientos: pon aquí la misma ruta que usas allí
-    wp_enqueue_style( 'ilba-intro-tratamiento', $uri . '/css/RUTA/intro-tratamiento.css', array(), filemtime( $dir . '/css/RUTA/intro-tratamiento.css' ) );
-
-    wp_enqueue_style( 'ilba-tarjeta-regalo', $uri . '/css/tarjeta-regalo/tarjeta-regalo.css', array( 'ilba-intro-tratamiento' ), filemtime( $dir . '/css/tarjeta-regalo/tarjeta-regalo.css' ) );
-    wp_enqueue_script( 'ilba-tarjeta-regalo', $uri . '/js/tarjeta-regalo/tarjeta-regalo.js', array(), filemtime( $dir . '/js/tarjeta-regalo/tarjeta-regalo.js' ), true );
-}
+    if ( is_page( 'tarjeta-regalo' ) ) {
+        wp_enqueue_style( 'ilba-intro-tratamiento', $uri . '/css/tratamiento/intro-tratamiento.css', array(), filemtime( $dir . '/css/tratamiento/intro-tratamiento.css' ) );
+    
+        wp_enqueue_style( 'ilba-tarjeta-regalo', $uri . '/css/tarjeta-regalo/tarjeta-regalo.css', array( 'ilba-intro-tratamiento' ), filemtime( $dir . '/css/tarjeta-regalo/tarjeta-regalo.css' ) );
+        wp_enqueue_script( 'ilba-tarjeta-regalo', $uri . '/js/tarjeta-regalo/tarjeta-regalo.js', array(), filemtime( $dir . '/js/tarjeta-regalo/tarjeta-regalo.js' ), true );
+    }
 
     // --- Beauty & Medical ---
     if ( is_singular( 'beauty_medical' ) ) {
