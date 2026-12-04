@@ -1,0 +1,141 @@
+/* =============================================
+   Tarjeta regalo — complementa intro-tratamiento.css
+   ============================================= */
+
+/* Hay más texto que en un tratamiento: la sección crece
+   en vez de quedarse fija a 100svh, y la imagen se queda fija */
+   .intro-tratamiento--tarjeta {
+    height: auto;
+    min-height: 100svh;
+    align-items: flex-start;
+}
+
+.intro-tratamiento--tarjeta .intro-tratamiento__media {
+    position: sticky;
+    top: 1.5rem;
+    height: calc(100svh - 3rem);
+}
+
+.intro-tratamiento--tarjeta .intro-tratamiento__contenido {
+    min-height: calc(100svh - 3rem);
+    padding-top: 12rem; /* que no lo tape el header fijo: ajústalo a ojo */
+}
+
+/* --- ¿Cómo funciona? --- */
+
+.intro-tratamiento__subtitulo {
+    margin: 0.5rem 0 0.75rem;
+    font-family: var(--serif);
+    font-size: 1.1rem;
+    font-weight: 400;
+    letter-spacing: -0.5px;
+    text-transform: uppercase;
+}
+
+.intro-tratamiento__pasos {
+    margin: 0 0 1rem;
+    padding-left: 1.2em;
+}
+
+.intro-tratamiento__pasos li {
+    font-size: 1.1rem;
+    line-height: 1.2;
+    letter-spacing: -1px;
+}
+
+.intro-tratamiento__pasos li + li {
+    margin-top: 0.4rem;
+}
+
+/* --- Selector de importe --- */
+
+.intro-tratamiento__importes {
+    min-width: 0;
+    margin: 1rem 0 0.5rem;
+    padding: 0;
+    border: 0;
+}
+
+.intro-tratamiento__importes-titulo {
+    margin-bottom: 0.75rem;
+    padding: 0;
+    font-family: var(--serif);
+    font-size: 1.1rem;
+    letter-spacing: -0.5px;
+}
+
+.intro-tratamiento__importes-lista {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+/* El radio real queda oculto pero accesible */
+.intro-tratamiento__importe-input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: 0;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.intro-tratamiento__importe {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 7rem;
+    padding: 0.6em 1.2em;
+    border: 1px solid var(--dark-color);
+    border-radius: 0;
+    background: transparent;
+    color: var(--dark-color);
+    font-size: 1rem;
+    letter-spacing: -0.5px;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.intro-tratamiento__importe:hover {
+    background-color: rgba(0, 0, 0, 0.05);
+}
+
+.intro-tratamiento__importe-input:checked + .intro-tratamiento__importe {
+    background-color: var(--dark-color);
+    color: var(--light-color);
+}
+
+.intro-tratamiento__importe-input:focus-visible + .intro-tratamiento__importe {
+    outline: 2px solid var(--dark-color);
+    outline-offset: 2px;
+}
+
+/* --- Botón cargando --- */
+
+.intro-tratamiento__cta--carrito:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+/* --- Móvil --- */
+
+@media (max-width: 768px) {
+    .intro-tratamiento--tarjeta .intro-tratamiento__media {
+        position: static;
+        height: auto;
+    }
+
+    .intro-tratamiento--tarjeta .intro-tratamiento__contenido {
+        min-height: 0;
+        padding-top: 2rem;
+    }
+
+    .intro-tratamiento__importes-lista {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .intro-tratamiento__importe {
+        min-width: 0;
+    }
+}
