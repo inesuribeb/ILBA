@@ -135,15 +135,15 @@ body.regala-drawer-abierto {
 
 /* --- Overlay --- */
 
-/* .regala-drawer__overlay {
+.regala-drawer__overlay {
     position: absolute;
     inset: 0;
     background-color: rgba(0, 0, 0, 0.3);
     opacity: 0;
     transition: opacity 0.35s ease;
     cursor: pointer;
-} */
-.regala-drawer__overlay {
+}
+/* .regala-drawer__overlay {
     position: absolute;
     inset: 0;
     background-color: transparent;
@@ -152,7 +152,7 @@ body.regala-drawer-abierto {
     opacity: 0;
     transition: opacity 0.35s ease;
     cursor: pointer;
-}
+} */
 
 .regala-drawer.is-open .regala-drawer__overlay {
     opacity: 1;
