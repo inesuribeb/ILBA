@@ -31,13 +31,12 @@ add_action( 'acf/init', function() {
                 'name'          => 'tr_categoria',
                 'type'          => 'checkbox',
                 'choices'       => array(
-                    'beauty-facial'    => 'Beauty facial',
-                    'beauty-corporal'  => 'Beauty corporal',
+                    'beauty-facial'            => 'Beauty facial',
+                    'beauty-corporal'          => 'Beauty corporal',
                     'beauty-micropigmentacion' => 'Beauty micropigmentación',
-                    'medical-facial'   => 'Medical facial',
-                    'medical-corporal' => 'Medical corporal',
+                    'medical-facial'           => 'Medical facial',
+                    'medical-corporal'         => 'Medical corporal',
                     'medical-tricologia'       => 'Medical tricología',
-
                 ),
                 'layout'        => 'vertical',
                 'return_format' => 'value',
@@ -52,6 +51,20 @@ add_action( 'acf/init', function() {
                 'step'         => 0.01,
                 'append'       => '€',
                 'placeholder'  => 'Ej: 120',
+                'wrapper'      => array( 'width' => '50' ),
+            ),
+            array(
+                'key'           => 'field_tr_producto',
+                'label'         => 'Producto (bono)',
+                'name'          => 'tr_producto',
+                'type'          => 'post_object',
+                'instructions'  => 'Producto oculto de WooCommerce que se añade al carrito. Vacío = no se puede comprar online.',
+                'post_type'     => array( 'product' ),
+                'multiple'      => 0,
+                'allow_null'    => 1,
+                'return_format' => 'id',
+                'ui'            => 1,
+                'wrapper'       => array( 'width' => '50' ),
             ),
             array(
                 'key'         => 'field_tr_duracion',
@@ -240,5 +253,20 @@ add_filter( 'acf/fields/taxonomy/query/key=field_tr_marcas', function( $args ) {
     if ( $marca ) {
         $args['child_of'] = $marca->term_id;
     }
+    return $args;
+} );
+
+/**
+ * Producto (bono): mostrar solo productos ocultos del catálogo
+ */
+add_filter( 'acf/fields/post_object/query/key=field_tr_producto', function( $args ) {
+    $args['tax_query'] = array(
+        array(
+            'taxonomy' => 'product_visibility',
+            'field'    => 'name',
+            'terms'    => array( 'exclude-from-catalog' ),
+            'operator' => 'IN',
+        ),
+    );
     return $args;
 } );

@@ -40,6 +40,15 @@ if ( is_tax( 'product_cat' ) ) {
 
 }
 
+// Excluir productos ocultos del catálogo (bonos de tratamientos)
+// Va después del if/elseif para que no lo sobrescriban
+$tax_query[] = array(
+    'taxonomy' => 'product_visibility',
+    'field'    => 'name',
+    'terms'    => array( 'exclude-from-catalog' ),
+    'operator' => 'NOT IN',
+);
+
 $ids_destacados = isset( $_GET['ids'] ) ? array_map( 'intval', explode( ',', sanitize_text_field( wp_unslash( $_GET['ids'] ) ) ) ) : array();
 
 if ( ! empty( $ids_destacados ) ) {
