@@ -42,11 +42,9 @@
                     Nuestros tratamientos
                 </a>
 
-                <?php /* Tarjeta regalo: desactivada hasta que esté la página
                 <a href="<?php echo esc_url( home_url( '/tarjeta-regalo/' ) ); ?>" class="regala-drawer__cta">
-                    Tarjeta regalo
-                </a>
-                */ ?>
+    Tarjeta regalo
+</a>
 
                 <a href="<?php echo esc_url( home_url( '/contacto/' ) ); ?>" class="regala-drawer__cta">
                     Contacto
