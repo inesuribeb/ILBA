@@ -286,3 +286,52 @@ padding-bottom: 10vh;
         font-size: 1.05rem;
     }
 }
+
+
+/* --- Regalar --- */
+
+.intro-tratamiento__form--compra {
+    width: 100%;
+}
+
+.intro-tratamiento__regalar {
+    width: 100%;
+    margin-top: 1.5rem;
+    border-top: 1px solid var(--it-border);
+}
+
+.intro-tratamiento__regalar-trigger {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.75rem 0;
+    cursor: pointer;
+    list-style: none;
+    font-size: 1.1rem;
+    letter-spacing: -1px;
+}
+
+.intro-tratamiento__regalar-trigger::-webkit-details-marker {
+    display: none;
+}
+
+.intro-tratamiento__regalar-trigger svg {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+    transition: transform 0.25s ease;
+}
+
+.intro-tratamiento__regalar[open] .intro-tratamiento__regalar-trigger svg {
+    transform: rotate( 45deg );
+}
+
+.intro-tratamiento__form--regalo {
+    padding-top: 0.5rem;
+}
+
+.intro-tratamiento__cta:disabled {
+    opacity: 0.5;
+    cursor: default;
+    pointer-events: none;
+}

@@ -125,7 +125,7 @@ if ( ! $tiene_precio ) $precio_clases .= ' tratamiento-card__precio--consultar';
                     data-tratamiento-id="<?php echo esc_attr( $post_id ); ?>"
                     <?php if ( $producto_id ) : ?>data-producto-id="<?php echo esc_attr( $producto_id ); ?>"<?php endif; ?>
                     aria-label="<?php echo esc_attr( 'Añadir ' . $nombre . ' al carrito' ); ?>"
-                >Próximamente disponible</button>
+                >Más info</button>
             <?php else : ?>
                 <a class="tratamiento-card__cta" href="<?php echo esc_url( $url_card ); ?>">Más info</a>
             <?php endif; ?>

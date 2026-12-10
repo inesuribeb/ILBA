@@ -58,6 +58,7 @@ wp_enqueue_script( 'ilba-cursor-follower', $uri . '/js/global/cursor-follower.js
 
     if ( is_singular( 'tratamientos' ) ) {
         wp_enqueue_style( 'ilba-intro-tratamiento', $uri . '/css/tratamiento/intro-tratamiento.css', array(), filemtime( $dir . '/css/tratamiento/intro-tratamiento.css' ) );
+        wp_enqueue_script( 'ilba-intro-tratamiento', $uri . '/js/tratamiento/intro-tratamiento.js', array( 'jquery', 'ilba-modal-carrito' ), filemtime( $dir . '/js/tratamiento/intro-tratamiento.js' ), true );    
     }
 
     // --- Tarjeta regalo (página) ---
