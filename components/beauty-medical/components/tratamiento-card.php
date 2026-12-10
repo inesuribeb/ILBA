@@ -12,13 +12,12 @@
 $post_id = ! empty( $args['post_id'] ) ? (int) $args['post_id'] : get_the_ID();
 if ( ! $post_id ) return;
 
-$nombre   = get_field( 'tr_nombre', $post_id ) ?: get_the_title( $post_id );
-$duracion = get_field( 'tr_duracion', $post_id );
-$img      = get_field( 'tr_img_card', $post_id );
+$nombre      = get_field( 'tr_nombre', $post_id ) ?: get_the_title( $post_id );
+$duracion    = get_field( 'tr_duracion', $post_id );
+$img         = get_field( 'tr_img_card', $post_id );
 $recomendado = (bool) get_field( 'tr_recomendado', $post_id );
 
 // Tratamientos que muestran "Desde X €" (slug del post).
-// Estos no se pueden añadir al carrito.
 $precio_desde_slugs = array(
     'tratamientos-personalizados-de-biologique-recherche',
 );
@@ -36,12 +35,6 @@ if ( $tiene_precio ) {
 } else {
     $precio_texto = 'A consultar';
 }
-
-// Se puede comprar: tiene precio y no es "Desde"
-$puede_comprar = $tiene_precio && ! $es_desde;
-
-// Producto de Woo enlazado (para el botón "Añadir", lógica pendiente)
-$producto_id = $puede_comprar ? (int) get_field( 'tr_producto', $post_id ) : 0;
 
 // Etiqueta de promoción (arriba a la derecha de la imagen).
 // Vacía = no se muestra.
@@ -118,17 +111,7 @@ if ( ! $tiene_precio ) $precio_clases .= ' tratamiento-card__precio--consultar';
 
             </div>
 
-            <?php if ( $puede_comprar ) : ?>
-                <button
-                    type="button"
-                    class="tratamiento-card__cta tratamiento-card__cta--añadir"
-                    data-tratamiento-id="<?php echo esc_attr( $post_id ); ?>"
-                    <?php if ( $producto_id ) : ?>data-producto-id="<?php echo esc_attr( $producto_id ); ?>"<?php endif; ?>
-                    aria-label="<?php echo esc_attr( 'Añadir ' . $nombre . ' al carrito' ); ?>"
-                >Más info</button>
-            <?php else : ?>
-                <a class="tratamiento-card__cta" href="<?php echo esc_url( $url_card ); ?>">Más info</a>
-            <?php endif; ?>
+            <a class="tratamiento-card__cta" href="<?php echo esc_url( $url_card ); ?>" aria-label="<?php echo esc_attr( 'Más info sobre ' . $nombre ); ?>">Más info</a>
         </div>
 
     </div>
