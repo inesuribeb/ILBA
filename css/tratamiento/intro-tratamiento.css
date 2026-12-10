@@ -288,9 +288,15 @@ padding-bottom: 10vh;
 }
 
 
-/* --- Regalar --- */
 
-.intro-tratamiento__form--compra {
+
+
+
+/* =============================================
+   Regalar (ficha de tratamiento)
+   ============================================= */
+
+   .intro-tratamiento__form--compra {
     width: 100%;
 }
 
@@ -299,6 +305,8 @@ padding-bottom: 10vh;
     margin-top: 1.5rem;
     border-top: 1px solid var(--it-border);
 }
+
+/* --- Trigger "¿Es para regalo?" --- */
 
 .intro-tratamiento__regalar-trigger {
     display: flex;
@@ -326,12 +334,139 @@ padding-bottom: 10vh;
     transform: rotate( 45deg );
 }
 
-.intro-tratamiento__form--regalo {
+.intro-tratamiento__regalar-trigger:focus-visible {
+    outline: 2px solid var(--dark-color);
+    outline-offset: 2px;
+}
+
+/* --- Formulario --- */
+
+.intro-tratamiento__regalar .intro-tratamiento__form {
+    display: flex;
+    flex-direction: column;
     padding-top: 0.5rem;
+}
+
+.intro-tratamiento__regalar .intro-tratamiento__regalo {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    min-width: 0;
+    margin: 0 0 0.5rem;
+    padding: 0;
+    border: 0;
+}
+
+.intro-tratamiento__regalar .intro-tratamiento__importes-titulo {
+    margin-bottom: 0.75rem;
+    padding: 0;
+    font-family: var(--serif);
+    font-size: 1.1rem;
+    letter-spacing: -0.5px;
+}
+
+.intro-tratamiento__regalar .intro-tratamiento__campo {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+}
+
+.intro-tratamiento__regalar .intro-tratamiento__campo label {
+    font-size: 0.9rem;
+    letter-spacing: -0.3px;
+}
+
+.intro-tratamiento__regalar .intro-tratamiento__campo label span {
+    opacity: 0.5;
+}
+
+.intro-tratamiento__regalar .intro-tratamiento__campo input,
+.intro-tratamiento__regalar .intro-tratamiento__campo textarea {
+    width: 100%;
+    padding: 0.6em 0.8em;
+    border: 1px solid var(--dark-color);
+    border-radius: 0;
+    background: transparent;
+    color: var(--dark-color);
+    font-family: inherit;
+    font-size: 1rem;
+    letter-spacing: -0.3px;
+    appearance: none;
+}
+
+.intro-tratamiento__regalar .intro-tratamiento__campo textarea {
+    resize: vertical;
+}
+
+.intro-tratamiento__regalar .intro-tratamiento__campo input:focus-visible,
+.intro-tratamiento__regalar .intro-tratamiento__campo textarea:focus-visible {
+    outline: 2px solid var(--dark-color);
+    outline-offset: 1px;
+}
+
+.intro-tratamiento__regalar .intro-tratamiento__nota {
+    padding-bottom: 0;
+    font-size: 0.85rem;
+    opacity: 0.6;
+}
+
+/* --- Error y botón cargando (los dos formularios) --- */
+
+.intro-tratamiento .intro-tratamiento__form-error {
+    padding: 0.75rem 0 0;
+    font-size: 0.9rem;
+    color: #b3261e;
 }
 
 .intro-tratamiento__cta:disabled {
     opacity: 0.5;
     cursor: default;
     pointer-events: none;
+}
+
+
+/* =============================================
+   Regalar — Responsive
+   ============================================= */
+
+@media (max-width: 1024px) {
+
+    .intro-tratamiento__regalar-trigger {
+        font-size: 1rem;
+    }
+
+    .intro-tratamiento__regalar .intro-tratamiento__importes-titulo {
+        font-size: 1rem;
+    }
+}
+
+@media (max-width: 768px) {
+
+    .intro-tratamiento__regalar {
+        margin-top: 1rem;
+    }
+
+    /* zona de toque más cómoda */
+    .intro-tratamiento__regalar-trigger {
+        padding: 1rem 0;
+    }
+
+    .intro-tratamiento__regalar .intro-tratamiento__regalo {
+        gap: 1rem;
+    }
+
+    /* 16px mínimo: por debajo, iOS hace zoom al tocar el campo */
+    .intro-tratamiento__regalar .intro-tratamiento__campo input,
+    .intro-tratamiento__regalar .intro-tratamiento__campo textarea {
+        font-size: 16px;
+        padding: 0.75em 0.8em;
+    }
+
+    .intro-tratamiento__regalar .intro-tratamiento__campo label {
+        font-size: 0.85rem;
+    }
+
+    .intro-tratamiento__regalar .intro-tratamiento__nota {
+        font-size: 0.8rem;
+    }
 }
