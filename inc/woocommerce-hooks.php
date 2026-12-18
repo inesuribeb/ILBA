@@ -207,7 +207,8 @@ function ilba_enviar_tarjetas_regalo( $order_id ) {
         }
 
         if ( $tipo === 'tratamiento' ) {
-            $asunto  = sprintf( '%s te ha regalado un tratamiento en ILBA', $de );
+            // Asunto con el nombre del producto: "Inés Uribe te ha regalado Bono 6 sesiones: Total Body Lift"
+            $asunto  = sprintf( '%s te ha regalado %s', $de, $item->get_name() );
             $regalo  = 'el tratamiento <strong>' . esc_html( $item->get_name() ) . '</strong>';
             $canjear = '<p>Tienes el bono adjunto en este email. Para reservar tu cita, contacta con tu centro ILBA:</p>';
             $nota    = 'Bono de tratamiento';

@@ -40,7 +40,7 @@ add_filter( 'woocommerce_email_attachments', function( $attachments, $email_id, 
 
 
 /* =============================================
-   Tarjetas regalo: datos de la destinataria
+   Regalos: tarjetas regalo y tratamientos
    ============================================= */
 
 /**
@@ -48,6 +48,27 @@ add_filter( 'woocommerce_email_attachments', function( $attachments, $email_id, 
  */
 function ilba_es_tarjeta_regalo( $product_id ) {
     return has_term( 'tarjetas-regalo', 'product_cat', $product_id );
+}
+
+/**
+ * ¿Se está añadiendo un tratamiento como regalo?
+ * (el formulario de la ficha de tratamiento manda es_regalo=1)
+ */
+function ilba_es_regalo_tratamiento() {
+    return isset( $_POST['es_regalo'] ) && wp_unslash( $_POST['es_regalo'] ) === '1';
+}
+
+/**
+ * Tipo de regalo de lo que se añade al carrito: 'tarjeta', 'tratamiento' o ''
+ */
+function ilba_tipo_regalo( $product_id ) {
+    if ( ilba_es_tarjeta_regalo( $product_id ) ) {
+        return 'tarjeta';
+    }
+    if ( ilba_es_regalo_tratamiento() ) {
+        return 'tratamiento';
+    }
+    return '';
 }
 
 /**
@@ -63,17 +84,20 @@ function ilba_regalo_datos_post() {
 
 /**
  * 1. Validar al añadir al carrito: nombre y email obligatorios
+ *    (solo si es tarjeta regalo o tratamiento para regalar)
  */
 add_filter( 'woocommerce_add_to_cart_validation', function( $passed, $product_id, $quantity ) {
 
-    if ( ! ilba_es_tarjeta_regalo( $product_id ) ) {
+    $tipo = ilba_tipo_regalo( $product_id );
+    if ( $tipo === '' ) {
         return $passed;
     }
 
     $datos = ilba_regalo_datos_post();
 
     if ( $datos['nombre'] === '' || ! is_email( $datos['email'] ) ) {
-        wc_add_notice( 'Indica el nombre y un email válido de la persona que recibe la tarjeta.', 'error' );
+        $que = ( $tipo === 'tarjeta' ) ? 'la tarjeta' : 'el regalo';
+        wc_add_notice( sprintf( 'Indica el nombre y un email válido de la persona que recibe %s.', $que ), 'error' );
         return false;
     }
 
@@ -83,13 +107,16 @@ add_filter( 'woocommerce_add_to_cart_validation', function( $passed, $product_id
 
 /**
  * 2. Guardar los datos en la línea del carrito
- *    (con clave única: cada tarjeta es una línea aparte aunque se repitan datos)
+ *    (con clave única: cada regalo es una línea aparte aunque se repitan datos)
  */
 add_filter( 'woocommerce_add_cart_item_data', function( $cart_item_data, $product_id ) {
 
-    if ( ilba_es_tarjeta_regalo( $product_id ) ) {
-        $cart_item_data['ilba_regalo']     = ilba_regalo_datos_post();
-        $cart_item_data['ilba_regalo_key'] = md5( microtime() . wp_rand() );
+    $tipo = ilba_tipo_regalo( $product_id );
+
+    if ( $tipo !== '' ) {
+        $cart_item_data['ilba_regalo']      = ilba_regalo_datos_post();
+        $cart_item_data['ilba_regalo_tipo'] = $tipo;
+        $cart_item_data['ilba_regalo_key']  = md5( microtime() . wp_rand() );
     }
 
     return $cart_item_data;
@@ -106,6 +133,10 @@ add_filter( 'woocommerce_get_item_data', function( $item_data, $cart_item ) {
     }
 
     $r = $cart_item['ilba_regalo'];
+
+    if ( ( $cart_item['ilba_regalo_tipo'] ?? '' ) === 'tratamiento' ) {
+        $item_data[] = array( 'key' => 'Regalo', 'value' => 'Sí' );
+    }
 
     $item_data[] = array( 'key' => 'Para',  'value' => esc_html( $r['nombre'] ) );
     $item_data[] = array( 'key' => 'Email', 'value' => esc_html( $r['email'] ) );
@@ -127,7 +158,8 @@ add_action( 'woocommerce_checkout_create_order_line_item', function( $item, $car
         return;
     }
 
-    $r = $values['ilba_regalo'];
+    $r    = $values['ilba_regalo'];
+    $tipo = $values['ilba_regalo_tipo'] ?? 'tarjeta';
 
     $item->add_meta_data( 'Para', $r['nombre'], true );
     $item->add_meta_data( 'Email destinatario', $r['email'], true );
@@ -136,11 +168,14 @@ add_action( 'woocommerce_checkout_create_order_line_item', function( $item, $car
         $item->add_meta_data( 'Dedicatoria', $r['dedicatoria'], true );
     }
 
+    // Oculto (empieza por _): decide el texto del email a la destinataria
+    $item->add_meta_data( '_regalo_tipo', $tipo, true );
+
 }, 10, 4 );
 
 /**
- * 5. Enviar la tarjeta a la destinataria cuando el pedido está pagado
- *    (una sola vez por tarjeta, aunque el pedido cambie de estado)
+ * 5. Enviar el regalo a la destinataria cuando el pedido está pagado
+ *    (una sola vez por línea, aunque el pedido cambie de estado)
  */
 function ilba_enviar_tarjetas_regalo( $order_id ) {
 
@@ -161,6 +196,7 @@ function ilba_enviar_tarjetas_regalo( $order_id ) {
 
         $nombre      = $item->get_meta( 'Para' );
         $dedicatoria = $item->get_meta( 'Dedicatoria' );
+        $tipo        = $item->get_meta( '_regalo_tipo' ) ?: 'tarjeta';
 
         // PDF del producto (mismo campo que el bono)
         $adjuntos = array();
@@ -170,16 +206,26 @@ function ilba_enviar_tarjetas_regalo( $order_id ) {
             $adjuntos[] = $ruta;
         }
 
-        $asunto = sprintf( '%s te ha regalado una tarjeta regalo de ILBA', $de );
+        if ( $tipo === 'tratamiento' ) {
+            $asunto  = sprintf( '%s te ha regalado un tratamiento en ILBA', $de );
+            $regalo  = 'el tratamiento <strong>' . esc_html( $item->get_name() ) . '</strong>';
+            $canjear = '<p>Tienes el bono adjunto en este email. Para reservar tu cita, contacta con tu centro ILBA:</p>';
+            $nota    = 'Bono de tratamiento';
+        } else {
+            $asunto  = sprintf( '%s te ha regalado una tarjeta regalo de ILBA', $de );
+            $regalo  = 'una <strong>' . esc_html( $item->get_name() ) . '</strong>';
+            $canjear = '<p>Tienes la tarjeta adjunta en este email. Para canjearla, contacta con tu centro ILBA y te asesoraremos para elegir el tratamiento que más te convenga:</p>';
+            $nota    = 'Tarjeta regalo';
+        }
 
         $mensaje  = '<p>Hola ' . esc_html( $nombre ) . ',</p>';
-        $mensaje .= '<p>' . esc_html( $de ) . ' te ha regalado una <strong>' . esc_html( $item->get_name() ) . '</strong> para disfrutar en ILBA.</p>';
+        $mensaje .= '<p>' . esc_html( $de ) . ' te ha regalado ' . $regalo . ' para disfrutar en ILBA.</p>';
 
         if ( $dedicatoria ) {
             $mensaje .= '<blockquote style="margin:1.5em 0;padding-left:1em;border-left:2px solid #1a1a1a;font-style:italic;">' . nl2br( esc_html( $dedicatoria ) ) . '</blockquote>';
         }
 
-        $mensaje .= '<p>Tienes la tarjeta adjunta en este email. Para canjearla, contacta con tu centro ILBA y te asesoraremos para elegir el tratamiento que más te convenga:</p>';
+        $mensaje .= $canjear;
         $mensaje .= '<p>Bilbao · 94 439 50 41 · bilbao@ilbainternational.com<br>Donosti · 94 316 81 36 · donosti@ilbainternational.com</p>';
 
         $mailer  = WC()->mailer();
@@ -189,9 +235,9 @@ function ilba_enviar_tarjetas_regalo( $order_id ) {
         if ( $enviado ) {
             $item->update_meta_data( '_regalo_enviado', current_time( 'mysql' ) );
             $item->save();
-            $order->add_order_note( sprintf( 'Tarjeta regalo enviada a %s (%s).', $nombre, $email ) );
+            $order->add_order_note( sprintf( '%s enviado a %s (%s).', $nota, $nombre, $email ) );
         } else {
-            $order->add_order_note( sprintf( 'ERROR: no se ha podido enviar la tarjeta regalo a %s. Reenviar a mano.', $email ) );
+            $order->add_order_note( sprintf( 'ERROR: no se ha podido enviar el regalo a %s. Reenviar a mano.', $email ) );
         }
     }
 }
