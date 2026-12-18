@@ -64,13 +64,27 @@
     vertical-align: middle;
 }
 
-/* --- Thumbnail --- */
+/* --- Thumbnail ---
+   Misma caja 4:5 para todos (productos y tratamientos).
+   Selector más específico + !important para ganar al CSS de WooCommerce. */
 
-.product-thumbnail img {
+.page-cart .shop_table td.product-thumbnail {
+    width: 80px;
+    padding-right: 1rem;
+}
+
+.page-cart .shop_table td.product-thumbnail a {
+    display: block;
     width: 80px;
     height: 100px;
-    object-fit: contain;
+}
+
+.page-cart .shop_table td.product-thumbnail img {
     display: block;
+    width: 80px !important;
+    height: 100px !important;
+    max-width: none !important;
+    object-fit: cover;
     background-color: white;
 }
 
@@ -246,8 +260,8 @@
         box-sizing: border-box;
     }
 
-    /* Imagen */
-    .shop_table tr.cart_item td.product-thumbnail {
+    /* Imagen: misma caja 4:5 que en desktop */
+    .page-cart .shop_table tr.cart_item td.product-thumbnail {
         display: block !important;
         flex-shrink: 0 !important;
         width: 80px !important;
@@ -258,10 +272,15 @@
         background-color: transparent !important;
     }
 
-    .shop_table tr.cart_item td.product-thumbnail img {
+    .page-cart .shop_table tr.cart_item td.product-thumbnail a {
+        width: 100%;
+        height: 100%;
+    }
+
+    .page-cart .shop_table tr.cart_item td.product-thumbnail img {
         width: 100% !important;
         height: 100% !important;
-        object-fit: contain;
+        object-fit: cover;
         display: block;
     }
 
