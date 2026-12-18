@@ -470,3 +470,124 @@ padding-bottom: 10vh;
         font-size: 0.8rem;
     }
 }
+
+
+
+
+/* =============================================
+   Selector de formato / importe
+   (tratamientos: 1 sesión, bono 6, bono 12…
+    tarjeta regalo: importes)
+   ============================================= */
+
+.intro-tratamiento__importes {
+    width: 100%;
+    min-width: 0;
+    margin: 1rem 0 0.5rem;
+    padding: 0;
+    border: 0;
+}
+
+.intro-tratamiento__importes-titulo {
+    margin-bottom: 0.75rem;
+    padding: 0;
+    font-family: var(--serif);
+    font-size: 1.1rem;
+    letter-spacing: -0.5px;
+}
+
+.intro-tratamiento__importes-lista {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+/* El radio real queda oculto pero accesible */
+.intro-tratamiento__importe-input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: 0;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.intro-tratamiento__importe {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.15rem;
+    min-width: 7rem;
+    padding: 0.6em 1.2em;
+    border: 1px solid var(--dark-color);
+    border-radius: 0;
+    background: transparent;
+    color: var(--dark-color);
+    font-size: 1rem;
+    letter-spacing: -0.5px;
+    text-align: center;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* Las spans heredan el color del botón (el * del style.css se lo pisaría) */
+.intro-tratamiento__importe span,
+.intro-tratamiento__importe-nombre,
+.intro-tratamiento__importe-precio {
+    color: inherit;
+}
+
+/* Segunda línea: precio de la opción (solo en tratamientos) */
+.intro-tratamiento__importe-precio {
+    font-size: 0.85rem;
+    opacity: 0.7;
+}
+
+.intro-tratamiento__importe:hover {
+    background-color: rgba(0, 0, 0, 0.05);
+}
+
+/* Seleccionado: fondo oscuro, texto blanco */
+.intro-tratamiento__importe-input:checked + .intro-tratamiento__importe {
+    background-color: var(--dark-color);
+    border-color: var(--dark-color);
+    color: #fff;
+}
+
+.intro-tratamiento__importe-input:checked + .intro-tratamiento__importe span {
+    color: #fff;
+}
+
+.intro-tratamiento__importe-input:checked + .intro-tratamiento__importe .intro-tratamiento__importe-precio {
+    opacity: 0.8;
+}
+
+.intro-tratamiento__importe-input:focus-visible + .intro-tratamiento__importe {
+    outline: 2px solid var(--dark-color);
+    outline-offset: 2px;
+}
+
+
+/* =============================================
+   Selector — Responsive
+   ============================================= */
+
+@media (max-width: 1024px) {
+
+    .intro-tratamiento__importes-titulo {
+        font-size: 1rem;
+    }
+}
+
+@media (max-width: 768px) {
+
+    .intro-tratamiento__importes-lista {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .intro-tratamiento__importe {
+        min-width: 0;
+    }
+}

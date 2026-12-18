@@ -2,6 +2,11 @@
  * Intro tratamiento — añadir al carrito (compra normal y regalo)
  * Usa el endpoint AJAX de WooCommerce y lanza "added_to_cart"
  * para que se actualicen el carrito y sus fragmentos.
+ *
+ * Selector de formato (1 sesión / bono 6 / bono 12):
+ * los radios [data-tratamiento-opcion] están fuera de los formularios;
+ * al cambiar, se copia su ID a los product_id de todos los formularios
+ * y se actualiza el precio de la cabecera.
  */
 ( function () {
     const acciones = document.querySelector( '[data-tratamiento-compra]' );
@@ -9,6 +14,38 @@
 
     const endpoint = acciones.dataset.endpoint;
     if ( ! endpoint ) return;
+
+    // --- Selector de formato ---
+
+    const seccion = acciones.closest( '.intro-tratamiento' );
+    const precio  = seccion ? seccion.querySelector( '.intro-tratamiento__precio' ) : null;
+    const opciones = acciones.querySelectorAll( '[data-tratamiento-opcion]' );
+
+    const aplicarOpcion = ( radio ) => {
+        acciones.querySelectorAll( 'form[data-add-to-cart] input[name="product_id"]' ).forEach( ( input ) => {
+            input.value = radio.value;
+        } );
+
+        if ( precio && radio.dataset.precio ) {
+            precio.textContent = radio.dataset.precio;
+        }
+    };
+
+    const aplicarOpcionMarcada = () => {
+        const marcada = acciones.querySelector( '[data-tratamiento-opcion]:checked' );
+        if ( marcada ) aplicarOpcion( marcada );
+    };
+
+    opciones.forEach( ( radio ) => {
+        radio.addEventListener( 'change', () => {
+            if ( radio.checked ) aplicarOpcion( radio );
+        } );
+    } );
+
+    // Al cargar (por si el navegador recuerda otra opción marcada)
+    aplicarOpcionMarcada();
+
+    // --- Formularios (compra normal y regalo) ---
 
     acciones.querySelectorAll( 'form[data-add-to-cart]' ).forEach( ( form ) => {
         const boton      = form.querySelector( 'button[type="submit"]' );
@@ -47,6 +84,8 @@
 
                 if ( form.hasAttribute( 'data-reset' ) ) {
                     form.reset();
+                    // reset() devuelve product_id al valor del HTML: se reaplica la opción elegida
+                    aplicarOpcionMarcada();
                 }
 
                 boton.textContent = 'Añadido';

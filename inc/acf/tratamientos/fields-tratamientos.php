@@ -46,7 +46,7 @@ add_action( 'acf/init', function() {
                 'label'        => 'Precio',
                 'name'         => 'tr_precio',
                 'type'         => 'number',
-                'instructions' => 'Precio en euros, IVA incluido. Déjalo vacío si no se puede comprar online.',
+                'instructions' => 'Precio en euros, IVA incluido. Es el que se muestra en la card.',
                 'min'          => 0,
                 'step'         => 0.01,
                 'append'       => '€',
@@ -55,12 +55,12 @@ add_action( 'acf/init', function() {
             ),
             array(
                 'key'           => 'field_tr_producto',
-                'label'         => 'Producto (bono)',
+                'label'         => 'Productos (sesión / bonos)',
                 'name'          => 'tr_producto',
                 'type'          => 'post_object',
-                'instructions'  => 'Producto oculto de WooCommerce que se añade al carrito. Vacío = no se puede comprar online.',
+                'instructions'  => 'Productos ocultos de WooCommerce que se pueden comprar desde este tratamiento (1 sesión, bono 6, bono 12…). Vacío = no se puede comprar online.',
                 'post_type'     => array( 'product' ),
-                'multiple'      => 0,
+                'multiple'      => 1,
                 'allow_null'    => 1,
                 'return_format' => 'id',
                 'ui'            => 1,
@@ -257,7 +257,7 @@ add_filter( 'acf/fields/taxonomy/query/key=field_tr_marcas', function( $args ) {
 } );
 
 /**
- * Producto (bono): mostrar solo productos ocultos del catálogo
+ * Productos: mostrar solo productos ocultos del catálogo
  */
 add_filter( 'acf/fields/post_object/query/key=field_tr_producto', function( $args ) {
     $args['tax_query'] = array(

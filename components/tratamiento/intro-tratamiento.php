@@ -4,6 +4,11 @@
  *
  * Uso:
  * get_template_part( 'components/tratamientos/intro-tratamiento', null, array( 'post_id' => get_the_ID() ) );
+ *
+ * Compra: productos enlazados en tr_producto (1 sesión, bono 6, bono 12…).
+ * - Varios → selector de formato (fuera de los formularios) + compra / regalo
+ * - Uno    → compra / regalo, sin selector
+ * - Ninguno (con precio cerrado) → "Próximamente disponible"
  */
 
 $post_id = ! empty( $args['post_id'] ) ? (int) $args['post_id'] : get_the_ID();
@@ -15,6 +20,13 @@ $intro    = get_field( 'tr_intro', $post_id );
 $duracion = get_field( 'tr_duracion', $post_id );
 $img      = get_field( 'tr_img_card', $post_id );
 
+// 150 → "150 €" · 150.5 → "150,50 €"
+$formatear = function( $precio ) {
+    $num = (float) $precio;
+    $dec = ( floor( $num ) == $num ) ? 0 : 2;
+    return number_format_i18n( $num, $dec ) . "\u{00A0}€";
+};
+
 // Tratamientos que muestran "Desde X €" (mismo array que en la card)
 $precio_desde_slugs = array(
     'tratamientos-personalizados-de-biologique-recherche',
@@ -24,22 +36,47 @@ $es_desde = in_array( get_post_field( 'post_name', $post_id ), $precio_desde_slu
 // Precio: si está relleno se formatea, si no → "A consultar"
 $precio_raw   = get_field( 'tr_precio', $post_id );
 $tiene_precio = ( $precio_raw !== '' && $precio_raw !== null && $precio_raw !== false );
-
-if ( $tiene_precio ) {
-    $precio_num   = (float) $precio_raw;
-    $decimales    = ( floor( $precio_num ) == $precio_num ) ? 0 : 2;
-    $precio_texto = number_format_i18n( $precio_num, $decimales ) . "\u{00A0}€";
-} else {
-    $precio_texto = 'A consultar';
-}
+$precio_texto = $tiene_precio ? $formatear( $precio_raw ) : 'A consultar';
 
 // Tiene precio cerrado (no "Desde")
 $puede_comprar = $tiene_precio && ! $es_desde;
 
-// Producto de WooCommerce vinculado y comprable
-$producto_id = $puede_comprar ? (int) get_field( 'tr_producto', $post_id ) : 0;
-$producto    = ( $producto_id && function_exists( 'wc_get_product' ) ) ? wc_get_product( $producto_id ) : null;
-$se_puede_anadir = $producto && $producto->is_purchasable();
+// --- Productos de WooCommerce vinculados y comprables (1 sesión, bonos…) ---
+$opciones = array();
+
+if ( $puede_comprar && function_exists( 'wc_get_product' ) ) {
+    $ids = array_filter( array_map( 'intval', (array) get_field( 'tr_producto', $post_id ) ) );
+
+    foreach ( $ids as $pid ) {
+        $producto = wc_get_product( $pid );
+
+        if ( ! $producto || $producto->get_status() !== 'publish' || ! $producto->is_purchasable() || $producto->get_price() === '' ) {
+            continue;
+        }
+
+        $etiqueta = get_post_meta( $pid, 'producto_opcion_etiqueta', true );
+
+        $opciones[] = array(
+            'id'       => $pid,
+            'etiqueta' => $etiqueta ?: $producto->get_name(),
+            'precio'   => (float) $producto->get_price(),
+        );
+    }
+
+    // De más barata a más cara: 1 sesión → bono 6 → bono 12
+    usort( $opciones, function( $a, $b ) {
+        return $a['precio'] <=> $b['precio'];
+    } );
+}
+
+$se_puede_anadir = ! empty( $opciones );
+$hay_selector    = count( $opciones ) > 1;
+$producto_id     = $se_puede_anadir ? $opciones[0]['id'] : 0;
+
+// Con selector, la cabecera muestra el precio de la opción elegida (empieza por la primera)
+if ( $hay_selector ) {
+    $precio_texto = $formatear( $opciones[0]['precio'] );
+}
 
 $endpoint = class_exists( 'WC_AJAX' ) ? WC_AJAX::get_endpoint( 'add_to_cart' ) : '';
 
@@ -70,7 +107,7 @@ if ( ! $tiene_precio ) $precio_clases .= ' intro-tratamiento__precio--consultar'
                 <p class="intro-tratamiento__titular"><?php echo esc_html( $titular ); ?></p>
             <?php endif; ?>
 
-            <p class="<?php echo esc_attr( $precio_clases ); ?>">
+            <p class="<?php echo esc_attr( $precio_clases ); ?>"<?php if ( $hay_selector ) : ?> aria-live="polite"<?php endif; ?>>
                 <?php if ( $es_desde && $tiene_precio ) : ?><span class="intro-tratamiento__precio-desde">Desde</span><?php endif; ?><?php echo esc_html( $precio_texto ); ?>
             </p>
         </div>
@@ -82,7 +119,7 @@ if ( ! $tiene_precio ) $precio_clases .= ' intro-tratamiento__precio--consultar'
             </div>
         <?php endif; ?>
 
-        <!-- 3: Duración + compra / regalo -->
+        <!-- 3: Duración + formato + compra / regalo -->
         <div class="intro-tratamiento__acciones"
             <?php if ( $se_puede_anadir ) : ?>data-tratamiento-compra data-endpoint="<?php echo esc_url( $endpoint ); ?>"<?php endif; ?>
         >
@@ -91,6 +128,35 @@ if ( ! $tiene_precio ) $precio_clases .= ' intro-tratamiento__precio--consultar'
             <?php endif; ?>
 
             <?php if ( $se_puede_anadir ) : ?>
+
+                <?php if ( $hay_selector ) : ?>
+                    <!-- Formato: fuera de los formularios; el JS copia el ID a sus product_id -->
+                    <fieldset class="intro-tratamiento__importes">
+                        <legend class="intro-tratamiento__importes-titulo">Elige formato</legend>
+
+                        <div class="intro-tratamiento__importes-lista">
+                            <?php foreach ( $opciones as $i => $opcion ) :
+                                $input_id = 'tratamiento-opcion-' . $post_id . '-' . $opcion['id'];
+                                $precio   = $formatear( $opcion['precio'] );
+                            ?>
+                                <input
+                                    type="radio"
+                                    class="intro-tratamiento__importe-input"
+                                    name="tratamiento_opcion_<?php echo esc_attr( $post_id ); ?>"
+                                    id="<?php echo esc_attr( $input_id ); ?>"
+                                    value="<?php echo esc_attr( $opcion['id'] ); ?>"
+                                    data-tratamiento-opcion
+                                    data-precio="<?php echo esc_attr( $precio ); ?>"
+                                    <?php checked( $i, 0 ); ?>
+                                >
+                                <label class="intro-tratamiento__importe" for="<?php echo esc_attr( $input_id ); ?>">
+                                    <span class="intro-tratamiento__importe-nombre"><?php echo esc_html( $opcion['etiqueta'] ); ?></span>
+                                    <span class="intro-tratamiento__importe-precio"><?php echo esc_html( $precio ); ?></span>
+                                </label>
+                            <?php endforeach; ?>
+                        </div>
+                    </fieldset>
+                <?php endif; ?>
 
                 <!-- Compra para una misma -->
                 <form class="intro-tratamiento__form intro-tratamiento__form--compra" data-add-to-cart>
