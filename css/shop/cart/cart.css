@@ -65,7 +65,7 @@
 }
 
 /* --- Thumbnail ---
-   Misma caja 4:5 para todos (productos y tratamientos).
+   Misma caja cuadrada (1:1) para todos (productos y tratamientos).
    Selector más específico + !important para ganar al CSS de WooCommerce. */
 
 .page-cart .shop_table td.product-thumbnail {
@@ -76,13 +76,14 @@
 .page-cart .shop_table td.product-thumbnail a {
     display: block;
     width: 80px;
-    height: 100px;
+    aspect-ratio: 1 / 1;
 }
 
 .page-cart .shop_table td.product-thumbnail img {
     display: block;
     width: 80px !important;
-    height: 100px !important;
+    height: auto !important;
+    aspect-ratio: 1 / 1;
     max-width: none !important;
     object-fit: cover;
     background-color: white;
@@ -260,12 +261,12 @@
         box-sizing: border-box;
     }
 
-    /* Imagen: misma caja 4:5 que en desktop */
+    /* Imagen: misma caja cuadrada que en desktop */
     .page-cart .shop_table tr.cart_item td.product-thumbnail {
         display: block !important;
         flex-shrink: 0 !important;
         width: 80px !important;
-        aspect-ratio: 4 / 5;
+        aspect-ratio: 1 / 1;
         overflow: hidden;
         padding: 0 !important;
         border: none !important;
